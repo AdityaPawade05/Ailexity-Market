@@ -18,6 +18,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Self-contained build for PM2/Nginx deploys (no Vercel platform involved).
   output: "standalone",
+  experimental: {
+    // src/proxy.ts runs on every /api route, and Next buffers request bodies
+    // that pass through the proxy — by default only the first 10 MB, which
+    // silently truncated larger uploads. Allow the full upload size
+    // (MAX_UPLOAD_BYTES = 100 MB in src/lib/upload-storage.ts) plus multipart
+    // overhead. Nginx's client_max_body_size must be at least this.
+    proxyClientMaxBodySize: "101mb",
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
