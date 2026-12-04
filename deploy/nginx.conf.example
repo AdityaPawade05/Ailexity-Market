@@ -15,7 +15,21 @@ server {
     # ssl_certificate     /etc/letsencrypt/live/your-domain.com/fullchain.pem;
     # ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
 
-    client_max_body_size 55M; # slightly above the app's 50MB upload cap
+    # Must cover the app's 100 MB upload cap (MAX_UPLOAD_BYTES in
+    # src/lib/upload-storage.ts) plus multipart overhead, and match
+    # proxyClientMaxBodySize in next.config.ts.
+    client_max_body_size 101M;
+
+    # Uploaded files: serve straight from UPLOAD_DIR instead of through Node.
+    # The path must match UPLOAD_DIR in .env (with a trailing slash here).
+    # If you skip this block, the app serves them itself (src/app/uploads).
+    location /uploads/ {
+        alias /var/www/ailexity-market/uploads/;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff";
+        # Safe with the stock mime.types: the upload route only keeps known
+        # media/document extensions (anything else is stored as .bin).
+    }
 
     location / {
         proxy_pass http://127.0.0.1:3000;

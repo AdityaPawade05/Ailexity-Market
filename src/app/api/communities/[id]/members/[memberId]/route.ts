@@ -1,10 +1,11 @@
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { syncSubscriptionAccess } from "@/lib/community-subscriptions";
 import { NextRequest, NextResponse } from "next/server";
 
 // DELETE: remove (kick) a member — creator only. Cancels their subscription
 // (if any) too, so they lose paid access, not just their roster entry, and
-// triggers the same Discord/Telegram role-removal webhook a self-cancel does.
+// runs the same Discord/Telegram role removal a self-cancel does.
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string; memberId: string }> }
@@ -51,15 +52,8 @@ export async function DELETE(
       }
     });
 
-    if (activeSubscription && (community.discordConfig || community.telegramConfig)) {
-      await fetch(new URL("/api/webhooks/subscription", request.url).toString(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          event: "subscription.cancelled",
-          subscriptionId: activeSubscription.id,
-        }),
-      }).catch((err) => console.error("[Webhook]", err));
+    if (activeSubscription) {
+      await syncSubscriptionAccess(activeSubscription.id, "revoke");
     }
 
     return NextResponse.json({ success: true }, { status: 200 });

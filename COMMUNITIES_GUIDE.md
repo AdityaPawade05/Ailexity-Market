@@ -165,12 +165,23 @@ TelegramIntegration
 **DELETE /api/communities/[id]/integrations/telegram**
 - Remove Telegram integration
 
-### Webhooks
+### Bot access sync & renewals
 
-**POST /api/webhooks/subscription**
-- Internal webhook for subscription events
-- Body: `{ event: "subscription.created" | "subscription.cancelled", subscriptionId }`
-- Auto-triggered on subscribe/cancel if bot integrations exist
+Discord/Telegram access is granted and revoked by `syncSubscriptionAccess()` in
+`src/lib/community-subscriptions.ts`, called directly from the subscribe, cancel,
+and kick routes. (This used to be a public `POST /api/webhooks/subscription`
+endpoint; it was removed because anyone could call it to grant or revoke access.)
+
+Paid `month`/`year` tiers get an `expiresAt` one period out. A renewal job runs
+every 15 minutes inside the server process: when a period ends it charges the
+member's wallet and extends `expiresAt`, or — if the wallet can't cover it —
+marks the subscription `expired` and revokes bot access. Free and `lifetime`
+tiers never expire.
+
+**POST /api/cron/subscriptions**
+- Runs the renewal job on demand (e.g. from an external scheduler)
+- Requires `Authorization: Bearer $CRON_SECRET`; disabled (503) if `CRON_SECRET` is unset
+- Set `SUBSCRIPTION_RENEWALS=off` to turn off the in-process schedule
 
 ## Frontend Pages
 
@@ -417,7 +428,7 @@ When user cancels:
 - `/api/communities/[id]/members/` - List community members
 - `/api/communities/[id]/integrations/discord/` - Discord setup
 - `/api/communities/[id]/integrations/telegram/` - Telegram setup
-- `/api/webhooks/subscription/` - Bot integration webhook
+- `/api/cron/subscriptions/` - Run subscription renewals (CRON_SECRET-protected)
 
 ### Frontend
 - `/communities/page.tsx` - Browse communities (updated to show new community data)

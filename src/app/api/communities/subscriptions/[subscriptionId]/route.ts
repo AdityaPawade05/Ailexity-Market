@@ -1,5 +1,6 @@
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { syncSubscriptionAccess } from "@/lib/community-subscriptions";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET: Get subscription details
@@ -102,17 +103,8 @@ export async function PUT(
       },
     });
 
-    // Trigger bot integrations to remove user
-    if (updated.community.discordConfig || updated.community.telegramConfig) {
-      await fetch(new URL("/api/webhooks/subscription", request.url).toString(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          event: "subscription.cancelled",
-          subscriptionId: subscriptionId,
-        }),
-      }).catch((err) => console.error("[Webhook]", err));
-    }
+    // Remove Discord/Telegram access (no-op if no bots are configured)
+    await syncSubscriptionAccess(subscriptionId, "revoke");
 
     return NextResponse.json(updated, { status: 200 });
   } catch (error) {

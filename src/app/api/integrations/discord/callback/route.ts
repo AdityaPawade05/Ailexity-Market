@@ -103,7 +103,11 @@ export async function GET(request: NextRequest) {
   // 4. Best-effort: grant access to communities the user is already subscribed to.
   try {
     const activeSubs = await prisma.communitySubscription.findMany({
-      where: { memberId: session.userId, status: "active" },
+      where: {
+        memberId: session.userId,
+        status: "active",
+        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+      },
       include: {
         community: { include: { discordConfig: true } },
         tier: { select: { discordRoleId: true } },
@@ -124,7 +128,7 @@ export async function GET(request: NextRequest) {
       }
     }
   } catch (err) {
-    // Linking succeeded; access grant is retried by the webhook, so don't fail.
+    // Linking succeeded; access is granted again on the next subscribe/renewal, so don't fail.
     console.error("[Discord callback] grant-on-connect failed", err);
   }
 

@@ -1,8 +1,7 @@
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import { getSession } from "@/lib/auth";
-
-const MAX_SIZE = 100 * 1024 * 1024; // 100 MB
+import { MAX_UPLOAD_BYTES, storedExtension, uploadRoot } from "@/lib/upload-storage";
 
 const ALLOWED: Record<string, string[]> = {
   image: ["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"],
@@ -27,8 +26,11 @@ export async function POST(request: Request) {
     return Response.json({ error: "No file provided" }, { status: 400 });
   }
 
-  if (file.size > MAX_SIZE) {
-    return Response.json({ error: "File too large (max 100 MB)" }, { status: 400 });
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return Response.json(
+      { error: `File too large (max ${MAX_UPLOAD_BYTES / 1024 / 1024} MB)` },
+      { status: 413 }
+    );
   }
 
   const allowed = ALLOWED[type];
@@ -48,9 +50,11 @@ export async function POST(request: Request) {
 
   // Keep only safe characters — the extension comes from the user-supplied
   // file name and ends up in a filesystem path.
-  const ext = cleanExt || "bin";
+  const ext = storedExtension(cleanExt);
   const safeName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const uploadDir = join(process.cwd(), "public", "uploads", type);
+  // Stored outside public/ (runtime writes there aren't served by `next start`);
+  // served back at the same URL by src/app/uploads/[...path]/route.ts.
+  const uploadDir = join(uploadRoot(), type);
 
   await mkdir(uploadDir, { recursive: true });
   const buffer = Buffer.from(await file.arrayBuffer());
