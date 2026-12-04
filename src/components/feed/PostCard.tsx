@@ -85,7 +85,7 @@ export function PostCard({
       const res = await fetch(`/api/posts/${post.id}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           content: commentText.trim(),
           attachmentUrl: commentAttachmentUrl || undefined,
           attachmentType: commentAttachmentType || undefined,
@@ -123,16 +123,16 @@ export function PostCard({
   const isAuthor = currentUserId === post.author.id;
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+    <div className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_var(--ink)]">
       <div className="flex items-start gap-4">
         <UserHoverCard user={post.author}>
           <Link
             href={`/profile/${post.author.id}`}
             className="group block"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-amber-100 to-orange-100 text-lg font-bold text-amber-800 shadow-sm ring-2 ring-transparent group-hover:ring-amber-200 transition-all">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-ink bg-accent text-lg font-bold text-accent-contrast transition-colors group-hover:border-accent">
               {post.author.avatar ? (
-                 
+
                 <img src={post.author.avatar} alt="" className="h-full w-full object-cover transition-transform group-hover:scale-105" crossOrigin="anonymous" referrerPolicy="no-referrer" />
               ) : (
                 post.author.name.charAt(0)
@@ -146,22 +146,22 @@ export function PostCard({
               <UserHoverCard user={post.author}>
                 <Link
                   href={`/profile/${post.author.id}`}
-                  className="font-bold text-zinc-900 hover:text-amber-600 transition-colors"
+                  className="font-bold text-ink transition-colors hover:text-accent"
                 >
                   {post.author.name}
                 </Link>
               </UserHoverCard>
-              <Link href={`/profile/${post.author.id}`} className="text-sm text-zinc-500 hover:text-zinc-700 transition-colors">
+              <Link href={`/profile/${post.author.id}`} className="text-sm text-muted transition-colors hover:text-ink">
                 @{post.author.name.replace(/\s/g, "").toLowerCase()}
               </Link>
             </div>
-            <span className="text-sm text-zinc-400">{timeAgo(post.createdAt)}</span>
+            <span className="text-sm text-muted">{timeAgo(post.createdAt)}</span>
           </div>
           {post.content && (
-            <p className="mt-2 whitespace-pre-wrap text-zinc-700">{post.content}</p>
+            <p className="mt-2 whitespace-pre-wrap text-ink">{post.content}</p>
           )}
           {post.attachmentUrl && post.attachmentType?.startsWith("video") && (
-            <div className="mt-3 overflow-hidden rounded-lg bg-black">
+            <div className="mt-3 overflow-hidden border-2 border-ink bg-black">
               <video
                 src={post.attachmentUrl}
                 controls
@@ -172,13 +172,13 @@ export function PostCard({
             </div>
           )}
           {post.imageUrl && (
-            <div className="relative mt-3 aspect-video w-full overflow-hidden rounded-lg bg-zinc-100">
+            <div className="relative mt-3 aspect-video w-full overflow-hidden border-2 border-ink bg-paper-alt">
               { }
-              <img 
-                src={post.imageUrl} 
-                alt="" 
-                className="h-full w-full object-cover" 
-                crossOrigin="anonymous" 
+              <img
+                src={post.imageUrl}
+                alt=""
+                className="h-full w-full object-cover"
+                crossOrigin="anonymous"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
@@ -189,12 +189,12 @@ export function PostCard({
           )}
 
           {/* Actions */}
-          <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+          <div className="mt-4 flex items-center justify-between border-t border-ink/15 pt-3">
             <div className="flex items-center w-full gap-1 sm:gap-2">
               <button
                 onClick={handleLike}
-                className={`group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 rounded-xl py-2 px-3 text-sm font-medium transition-all ${
-                  liked ? "text-rose-500 bg-rose-50/50" : "text-zinc-500 hover:bg-rose-50 hover:text-rose-500"
+                className={`group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 py-2 px-3 text-sm font-medium transition-colors ${
+                  liked ? "text-danger bg-paper-alt" : "text-muted hover:bg-paper-alt hover:text-danger"
                 }`}
               >
                 <svg className={`h-5 w-5 ${liked ? "fill-current" : "stroke-current fill-none"} transition-transform group-active:scale-75`} viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -205,7 +205,7 @@ export function PostCard({
 
               <button
                 onClick={loadComments}
-                className="group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 rounded-xl py-2 px-3 text-sm font-medium text-zinc-500 hover:bg-blue-50 hover:text-blue-500 transition-all"
+                className="group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 py-2 px-3 text-sm font-medium text-muted transition-colors hover:bg-paper-alt hover:text-accent"
               >
                 <svg className="h-5 w-5 stroke-current fill-none transition-transform group-active:scale-75" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -215,7 +215,7 @@ export function PostCard({
 
               <button
                 onClick={handleShare}
-                className="group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 rounded-xl py-2 px-3 text-sm font-medium text-zinc-500 hover:bg-green-50 hover:text-green-500 transition-all"
+                className="group flex flex-1 sm:flex-none items-center justify-center sm:justify-start gap-2 py-2 px-3 text-sm font-medium text-muted transition-colors hover:bg-paper-alt hover:text-accent"
               >
                 <svg className="h-5 w-5 stroke-current fill-none transition-transform group-active:scale-75" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="18" cy="5" r="3"></circle>
@@ -235,7 +235,7 @@ export function PostCard({
                       if (res.ok) onDelete(post.id);
                     }
                   }}
-                  className="group ml-auto flex items-center justify-center rounded-xl py-2 px-3 text-sm font-medium text-zinc-400 hover:bg-red-50 hover:text-red-500 transition-all"
+                  className="group ml-auto flex items-center justify-center py-2 px-3 text-sm font-medium text-muted transition-colors hover:bg-paper-alt hover:text-danger"
                   title="Delete post"
                 >
                   <svg className="h-5 w-5 stroke-current fill-none transition-transform group-active:scale-75" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -249,18 +249,18 @@ export function PostCard({
 
           {/* Comments */}
           {showComments && comments && (
-            <div className="mt-4 border-t border-zinc-100 pt-4">
+            <div className="mt-4 border-t-2 border-ink pt-4">
               {comments.map((c) => (
                 <div key={c.id} className="flex gap-2 py-2">
-                  <span className="font-medium text-zinc-900">{c.user.name}:</span>
+                  <span className="font-medium text-ink">{c.user.name}:</span>
                   <div>
-                    <span className="text-zinc-600">{c.content}</span>
+                    <span className="text-muted">{c.content}</span>
                     {c.attachmentUrl && (
                       <div className="mt-2">
                         {c.attachmentType?.includes("image") ? (
-                          <img src={c.attachmentUrl} alt="Attachment" className="max-h-40 rounded-lg object-contain border border-zinc-200" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+                          <img src={c.attachmentUrl} alt="Attachment" className="max-h-40 border-2 border-ink object-contain" crossOrigin="anonymous" referrerPolicy="no-referrer" />
                         ) : (
-                          <a href={c.attachmentUrl} download className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-blue-600 shadow-sm hover:bg-zinc-100 transition">
+                          <a href={c.attachmentUrl} download className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 text-xs font-bold text-accent hover:bg-paper-alt">
                             <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
                             View Attachment
                           </a>
@@ -272,24 +272,24 @@ export function PostCard({
               ))}
               <form onSubmit={handleComment} className="mt-4 flex flex-col gap-2">
                 {commentAttachmentUrl && (
-                  <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs">
-                    <span className="truncate text-zinc-600 max-w-[80%]">
-                      {commentAttachmentUrl.startsWith("data:") 
-                        ? `File attached (${commentAttachmentType || "Unknown"})` 
+                  <div className="flex items-center justify-between border-2 border-ink bg-paper-alt px-3 py-1.5 text-xs">
+                    <span className="truncate text-ink max-w-[80%]">
+                      {commentAttachmentUrl.startsWith("data:")
+                        ? `File attached (${commentAttachmentType || "Unknown"})`
                         : `URL attached`}
                     </span>
                     <button
                       type="button"
                       onClick={() => { setCommentAttachmentUrl(""); setCommentAttachmentType(""); }}
-                      className="font-medium text-red-500 hover:text-red-700"
+                      className="font-bold text-danger hover:underline"
                     >
                       Remove
                     </button>
                   </div>
                 )}
                 <div className="flex gap-2 items-center">
-                  <label 
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-500 hover:bg-zinc-100 shrink-0 transition-colors"
+                  <label
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-ink bg-paper text-ink hover:bg-paper-alt shrink-0 transition-colors"
                     title="Attach a file"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -315,12 +315,12 @@ export function PostCard({
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
                     placeholder="Write a comment..."
-                    className="flex-1 rounded-lg border border-zinc-200 px-4 py-2 text-sm focus:border-amber-500 focus:outline-none"
+                    className="flex-1 border-2 border-ink px-4 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={commenting || (!commentText.trim() && !commentAttachmentUrl)}
-                    className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600 disabled:opacity-50"
+                    className="border-2 border-ink bg-accent px-4 py-2 text-sm font-bold text-accent-contrast hover:bg-accent-hover disabled:opacity-50"
                   >
                     Post
                   </button>

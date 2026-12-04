@@ -15,8 +15,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main className={isDesignSample ? "flex-1" : "flex-1"}>{children}</main>
       {!isDesignSample && <AIChatWidget />}
       {!isDesignSample && (
-        <footer className="border-t-2 border-foreground bg-background py-4">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs font-mono text-muted">
+        <footer className="border-t-2 border-ink bg-paper py-4">
+          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-muted">
             <span>&copy; {new Date().getFullYear()} Ailexity Market</span>
             <nav className="flex gap-4">
               <a href="/privacy" className="transition-colors hover:text-accent">Privacy</a>

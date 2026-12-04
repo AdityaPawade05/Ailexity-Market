@@ -2,63 +2,111 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #111112;
-  --muted: #4c4c50;
-  --line: rgba(17, 17, 18, 0.09);
-  --accent: #ff5a24;
-  --accent-hover: #e34c1a;
-  --accent-2: #ffd23f;
+  --foreground: #111111;
+  --paper: #ffffff;
+  --paper-alt: #f2f2f0;
+  --ink: #111111;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-contrast: #111111;
+  --success: #1e7a45;
+  --success-contrast: #f2f3ec;
+  --danger: #b23327;
+  --danger-contrast: #f8ecea;
+  --muted: #5b5b5b;
+  --line: 2px;
+  --shadow-x: 4px;
+  --shadow-y: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101010;
+    --foreground: #f5f5f5;
+    --paper: #101010;
+    --paper-alt: #1c1c1c;
+    --ink: #f5f5f5;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-contrast: #101010;
+    --success: #47b778;
+    --success-contrast: #0c1710;
+    --danger: #e8695c;
+    --danger-contrast: #200e0c;
+    --muted: #a3a3a3;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-2: var(--accent-2);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-muted: var(--muted);
   --font-sans: var(--font-outfit), system-ui, sans-serif;
   --font-mono: var(--font-mono), monospace;
-  --shadow-hard-xs: 3px 3px 0 0 var(--accent);
-  --shadow-hard-sm: 4px 4px 0 0 var(--accent);
-  --shadow-hard: 6px 6px 0 0 var(--accent);
-  --shadow-hard-lg: 9px 9px 0 0 var(--foreground);
-  --shadow-hard-ink: 6px 6px 0 0 var(--foreground);
 }
 
 body {
-  background:
-    repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 44px),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
 
 /* ═══════════════════════════════════════════════════
-   Structural UI — shared primitives
-   Flat paper, thick ink borders, one flat accent,
-   hard offset shadows that press flat on hover.
+   Structural — flat, inked, hard-offset press shadow
    ═══════════════════════════════════════════════════ */
-
-.btn-structural {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+.press {
+  box-shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--ink);
+  transition: transform 90ms ease, box-shadow 90ms ease;
 }
-.btn-structural:hover {
+.press:hover {
   transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-x) + 2px) calc(var(--shadow-y) + 2px) 0 0 var(--ink);
 }
-.btn-structural:active {
-  transform: translate(0, 0);
-  box-shadow: none !important;
+.press:active {
+  transform: translate(var(--shadow-x), var(--shadow-y));
+  box-shadow: 0 0 0 0 var(--ink);
+}
+.press-accent {
+  box-shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--accent);
+}
+.press-accent:hover {
+  box-shadow: calc(var(--shadow-x) + 2px) calc(var(--shadow-y) + 2px) 0 0 var(--accent);
+}
+.press-accent:active {
+  box-shadow: 0 0 0 0 var(--accent);
 }
 
-.card-structural {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+/* ═══════════════════════════════════════════════════
+   Homepage-only Orange Back Shadows & Accents
+   ═══════════════════════════════════════════════════ */
+.home-page .press {
+  box-shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--accent) !important;
 }
-.card-structural:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-ink);
+.home-page .press:hover {
+  box-shadow: calc(var(--shadow-x) + 2px) calc(var(--shadow-y) + 2px) 0 0 var(--accent) !important;
+}
+.home-page .press:active {
+  box-shadow: 0 0 0 0 var(--accent) !important;
+}
+.home-page [class*="shadow-"] {
+  box-shadow: 4px 4px 0 0 var(--accent) !important;
+}
+.home-page [class*="shadow-[6px_6px"] {
+  box-shadow: 6px 6px 0 0 var(--accent) !important;
+}
+.home-page [class*="shadow-[8px_8px"] {
+  box-shadow: 8px 8px 0 0 var(--accent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .press, .press-accent { transition: none; }
 }
 
 @keyframes modalSlideUp {

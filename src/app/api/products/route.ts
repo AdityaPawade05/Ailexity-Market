@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { parsePrice } from "@/lib/money";
 import { Prisma } from "@prisma/client";
+import { PRODUCT_TYPE_OPTIONS, PRODUCT_TYPE_SET } from "@/lib/product-types";
 
 const SORTS = ["popular", "newest", "price_asc", "price_desc"] as const;
 type Sort = (typeof SORTS)[number];
@@ -10,6 +11,7 @@ type Sort = (typeof SORTS)[number];
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get("type");
+  const category = searchParams.get("category");
   const search = searchParams.get("search");
   const minPrice = searchParams.get("minPrice");
   const maxPrice = searchParams.get("maxPrice");
@@ -17,7 +19,22 @@ export async function GET(request: Request) {
   const sort: Sort = SORTS.includes(sortParam as Sort) ? (sortParam as Sort) : "popular";
 
   const where: Prisma.ProductWhereInput = { published: true };
-  if (type === "ebook" || type === "course" || type === "saas") where.type = type;
+
+  if (type) {
+    where.type = type;
+  } else if (category && category !== "all") {
+    // Find all types matching this category or categoryId
+    const matchingTypes = PRODUCT_TYPE_OPTIONS.filter(
+      (opt) =>
+        opt.categoryId.toLowerCase() === category.toLowerCase() ||
+        opt.category.toLowerCase() === category.toLowerCase()
+    ).map((opt) => opt.value);
+
+    if (matchingTypes.length > 0) {
+      where.type = { in: matchingTypes };
+    }
+  }
+
   if (search) {
     where.OR = [
       { title: { contains: search, mode: "insensitive" } },
@@ -90,8 +107,8 @@ export async function POST(request: Request) {
       );
     }
 
-    if (type !== "ebook" && type !== "course" && type !== "saas") {
-      return NextResponse.json({ error: "Type must be ebook, course, or saas" }, { status: 400 });
+    if (!PRODUCT_TYPE_SET.has(type) && type.length > 50) {
+      return NextResponse.json({ error: "Invalid product type selected" }, { status: 400 });
     }
 
     const parsedPrice = parsePrice(price);

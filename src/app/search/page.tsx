@@ -49,26 +49,26 @@ function ListingCard({ item }: { item: ListingItem }) {
   return (
     <Link
       href={item.href}
-      className="flex items-start gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+      className="press flex items-start gap-4 border-2 border-ink bg-paper p-4"
     >
       <div className="flex-shrink-0">
         {item.avatarUrl ? (
-          <img src={item.avatarUrl} alt={item.name} className="h-12 w-12 rounded-full object-cover" />
+          <img src={item.avatarUrl} alt={item.name} className="h-12 w-12 border-2 border-ink object-cover" />
         ) : (
-          <div className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold ${isCommunity ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800"}`}>
+          <div className="flex h-12 w-12 items-center justify-center border-2 border-ink bg-accent text-lg font-bold text-accent-contrast">
             {item.name.charAt(0).toUpperCase()}
           </div>
         )}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-semibold text-zinc-900">{item.name}</h3>
-          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isCommunity ? "bg-blue-100 text-blue-700" : "bg-amber-100 text-amber-700"}`}>
+          <h3 className="font-semibold text-ink">{item.name}</h3>
+          <span className="border border-ink px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-ink">
             {isCommunity ? "Community" : "Channel"}
           </span>
         </div>
-        <p className="mt-1 line-clamp-2 text-sm text-zinc-600">{item.description || "No description"}</p>
-        <p className="mt-2 text-xs text-zinc-500">{item.memberCount} members · {item.category}</p>
+        <p className="mt-1 line-clamp-2 text-sm text-muted">{item.description || "No description"}</p>
+        <p className="mt-2 text-xs text-muted">{item.memberCount} members · {item.category}</p>
       </div>
     </Link>
   );
@@ -97,22 +97,22 @@ function UserResultCard({ result }: { result: SearchUser }) {
   return (
     <Link
       href={`/profile/${result.id}`}
-      className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+      className="press flex items-center gap-4 border-2 border-ink bg-paper p-4"
     >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-amber-400 to-orange-500 font-bold text-white">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-ink bg-accent font-bold text-accent-contrast">
         {result.avatar ? <img src={result.avatar} alt="" className="h-full w-full object-cover" /> : result.name.charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-zinc-900">{result.name}</p>
-        <p className="truncate text-sm text-zinc-500">
+        <p className="font-semibold text-ink">{result.name}</p>
+        <p className="truncate text-sm text-muted">
           {result.bio || `${result.productsCount} products · ${result.followersCount} followers`}
         </p>
       </div>
       <button
         onClick={handleFollow}
         disabled={loading}
-        className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium disabled:opacity-50 ${
-          following ? "bg-zinc-100 text-zinc-600" : "bg-amber-500 text-white hover:bg-amber-600"
+        className={`shrink-0 border-2 border-ink px-3 py-1.5 text-sm font-bold disabled:opacity-50 ${
+          following ? "bg-paper-alt text-ink" : "bg-accent text-accent-contrast hover:bg-accent-hover"
         }`}
       >
         {following ? "Following" : "Follow"}
@@ -232,7 +232,7 @@ function SearchContent() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold text-zinc-900">Search</h1>
+      <h1 className="text-3xl font-extrabold text-ink">Search</h1>
       <form onSubmit={handleSubmit} className="mt-4 flex gap-2">
         <input
           type="search"
@@ -240,24 +240,24 @@ function SearchContent() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Search products, communities, or people..."
           autoFocus
-          className="flex-1 rounded-lg border border-zinc-300 px-4 py-2 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+          className="flex-1 border-2 border-ink bg-paper px-4 py-2 text-ink outline-none focus:border-accent"
         />
-        <button type="submit" className="rounded-lg bg-amber-500 px-4 py-2 font-medium text-white hover:bg-amber-600">
+        <button type="submit" className="press border-2 border-ink bg-accent px-4 py-2 font-bold text-accent-contrast">
           Search
         </button>
       </form>
 
-      <div className="mt-6 flex gap-6 border-b border-zinc-200">
+      <div className="mt-6 flex gap-6 border-b-2 border-ink">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => switchTab(t.key)}
-            className={`pb-3 text-sm font-medium transition border-b-2 ${
-              tab === t.key ? "border-amber-500 text-zinc-900" : "border-transparent text-zinc-500 hover:text-zinc-800"
+            className={`border-b-2 pb-3 text-sm font-bold transition-colors ${
+              tab === t.key ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"
             }`}
           >
             {t.label}
-            {q && <span className="ml-1.5 text-xs text-zinc-400">({t.count})</span>}
+            {q && <span className="ml-1.5 text-xs text-muted">({t.count})</span>}
           </button>
         ))}
       </div>
@@ -266,16 +266,16 @@ function SearchContent() {
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-24 animate-pulse rounded-xl bg-zinc-200" />
+              <div key={i} className="h-24 animate-pulse border-2 border-ink/20 bg-paper-alt" />
             ))}
           </div>
         ) : (
           <>
             {tab === "products" && (
               !q ? (
-                <p className="py-12 text-center text-zinc-500">Type something above to search products.</p>
+                <p className="py-12 text-center text-muted">Type something above to search products.</p>
               ) : products.length === 0 ? (
-                <p className="py-12 text-center text-zinc-500">No products match &ldquo;{q}&rdquo;.</p>
+                <p className="py-12 text-center text-muted">No products match &ldquo;{q}&rdquo;.</p>
               ) : (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {products.map((p) => (
@@ -294,9 +294,9 @@ function SearchContent() {
 
             {tab === "communities" && (
               !q ? (
-                <p className="py-12 text-center text-zinc-500">Type something above to search communities and channels.</p>
+                <p className="py-12 text-center text-muted">Type something above to search communities and channels.</p>
               ) : listings.length === 0 ? (
-                <p className="py-12 text-center text-zinc-500">No communities or channels match &ldquo;{q}&rdquo;.</p>
+                <p className="py-12 text-center text-muted">No communities or channels match &ldquo;{q}&rdquo;.</p>
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2">
                   {listings.map((item) => (
@@ -308,12 +308,12 @@ function SearchContent() {
 
             {tab === "users" && (
               users.length === 0 ? (
-                <p className="py-12 text-center text-zinc-500">
+                <p className="py-12 text-center text-muted">
                   {q ? `No people match "${q}".` : user ? "No popular users to show yet." : "Log in to see popular users, or search for someone above."}
                 </p>
               ) : (
                 <div className="space-y-3">
-                  {!q && <p className="text-xs uppercase tracking-wide text-zinc-400 font-semibold">Popular users</p>}
+                  {!q && <p className="text-xs font-semibold uppercase tracking-wide text-muted">Popular users</p>}
                   {users.map((u) => (
                     <UserResultCard key={u.id} result={u} />
                   ))}

@@ -27,13 +27,13 @@ function NavLink({
   return (
     <Link
       href={finalHref}
-      className={`flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition ${
+      className={`flex items-center gap-3 border-l-4 px-3 py-2 font-medium transition-colors ${
         isActive
-          ? "bg-amber-50 text-amber-900"
-          : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+          ? "border-accent bg-paper-alt text-ink font-bold"
+          : "border-transparent text-muted hover:bg-paper-alt hover:text-ink"
       }`}
     >
-      <span className={isActive ? "text-amber-500" : "text-zinc-400"}>{icon}</span>
+      <span className={isActive ? "text-accent" : "text-muted"}>{icon}</span>
       {children}
     </Link>
   );
@@ -49,20 +49,20 @@ function BusinessLayoutContent({ children }: { children: ReactNode }) {
   const businessHomeHref = `/business/home${contextQuery}`;
 
   return (
-    <div className="flex min-h-screen bg-white font-sans">
+    <div className="flex min-h-screen bg-paper font-sans">
       {/* Sidebar */}
-      <aside className="w-64 shrink-0 border-r border-zinc-200 bg-white px-4 py-6">
-        <Link href={businessHomeHref} className="mb-6 flex items-center gap-3 rounded-lg bg-gradient-to-r from-amber-100 to-orange-100 px-3 py-2 text-sm font-semibold text-amber-900 shadow-sm transition hover:shadow">
-          <svg className="h-5 w-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+      <aside className="w-64 shrink-0 border-r-2 border-ink bg-paper px-4 py-6">
+        <Link href={businessHomeHref} className="mb-6 flex items-center gap-3 border-2 border-ink bg-accent px-3 py-2 text-sm font-bold text-accent-contrast transition-colors hover:bg-accent-hover">
+          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
           </svg>
           Business home
         </Link>
-        
+
         <nav className="space-y-6 text-sm">
           {/* Dashboard Section */}
           <div>
-            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">Dashboard</h3>
+            <h3 className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-muted">Dashboard</h3>
             <div className="space-y-1">
               <NavLink href="/business/analytics" pathname={pathname} contextQuery={contextQuery} icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" /></svg>}>
                 Analytics
@@ -81,7 +81,7 @@ function BusinessLayoutContent({ children }: { children: ReactNode }) {
           
           {/* Pinned Section */}
           <div>
-            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">Pinned</h3>
+            <h3 className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-muted">Pinned</h3>
             <div className="space-y-1">
               <NavLink href="/dashboard" pathname={pathname} contextQuery={contextQuery} icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>}>
                 Products
@@ -91,7 +91,7 @@ function BusinessLayoutContent({ children }: { children: ReactNode }) {
           
           {/* All Tools Section */}
           <div>
-            <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">All tools</h3>
+            <h3 className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-muted">All tools</h3>
             <div className="space-y-1">
               <NavLink href="/business/marketing" pathname={pathname} contextQuery={contextQuery} icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>}>
                 Marketing
@@ -105,7 +105,7 @@ function BusinessLayoutContent({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 bg-gradient-to-br from-amber-50/30 via-white to-orange-50/30">
+      <main className="flex-1 bg-paper">
         {children}
       </main>
     </div>

@@ -21,17 +21,17 @@ export function PopularUsers() {
   useEffect(() => {
     fetch("/api/users/popular")
       .then((r) => r.json())
-      .then(setUsers)
+      .then((data) => setUsers(Array.isArray(data) ? data.slice(0, 4) : []))
       .finally(() => setLoading(false));
   }, []);
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-zinc-200 bg-white p-4">
-        <h3 className="font-semibold text-zinc-900">Popular users</h3>
+      <div className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_var(--ink)]">
+        <h3 className="font-bold text-ink">Popular users</h3>
         <div className="mt-4 space-y-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-16 animate-pulse rounded-lg bg-zinc-100" />
+            <div key={i} className="h-14 animate-pulse bg-paper-alt border border-ink/10" />
           ))}
         </div>
       </div>
@@ -39,32 +39,41 @@ export function PopularUsers() {
   }
 
   return (
-    <div className="sticky top-24 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
-      <h3 className="font-semibold text-zinc-900">Popular users</h3>
-      <Link href="/search?tab=users" className="mt-1 block text-sm text-amber-600 hover:text-amber-700">
-        See all
-      </Link>
-      <div className="mt-4 space-y-3">
+    <div className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_var(--ink)]">
+      <div className="flex items-center justify-between pb-2 border-b border-ink/15">
+        <h3 className="font-bold text-ink">Popular users</h3>
+        <Link href="/search?tab=users" className="text-xs font-bold text-accent hover:text-accent-hover hover:underline">
+          See all
+        </Link>
+      </div>
+
+      <div className="mt-3 space-y-2">
         {users.map((user) => (
-          <div key={user.id} className="flex items-center gap-3 rounded-lg p-2 hover:bg-zinc-50">
-            <UserHoverCard user={user}>
-              <div className="flex cursor-pointer items-center gap-3">
-                <div className="relative">
-                  <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-amber-100">
+          <div
+            key={user.id}
+            className="flex items-center justify-between gap-2.5 p-2 hover:bg-paper-alt transition-colors"
+          >
+            <UserHoverCard user={user} className="relative min-w-0 flex-1" align="right">
+              <div className="flex cursor-pointer items-center gap-2.5 min-w-0">
+                <div className="relative shrink-0">
+                  <div className="flex h-9 w-9 items-center justify-center overflow-hidden border-2 border-ink bg-accent text-sm font-bold text-accent-contrast">
                     {user.avatar ? (
-                       
-                      <img src={user.avatar} alt="" className="h-full w-full object-cover" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+                      <img
+                        src={user.avatar}
+                        alt=""
+                        className="h-full w-full object-cover"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                      />
                     ) : (
-                      <span className="text-lg font-semibold text-amber-800">
-                        {user.name.charAt(0)}
-                      </span>
+                      user.name.charAt(0)
                     )}
                   </div>
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-white" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-success ring-2 ring-paper" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-zinc-900">{user.name}</p>
-                  <p className="truncate text-xs text-zinc-500">
+                  <p className="truncate text-sm font-bold text-ink leading-tight">{user.name}</p>
+                  <p className="truncate text-xs text-muted leading-tight mt-0.5">
                     {user.bio || `${user.productsCount} products · ${user.followersCount} followers`}
                   </p>
                 </div>
@@ -103,10 +112,8 @@ function FollowButton({ userId, initialFollowing }: { userId: string; initialFol
     <button
       onClick={handleClick}
       disabled={loading}
-      className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium ${
-        following
-          ? "bg-zinc-100 text-zinc-600"
-          : "bg-amber-500 text-white hover:bg-amber-600"
+      className={`shrink-0 border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors ${
+        following ? "bg-paper-alt text-ink hover:bg-paper" : "bg-accent text-accent-contrast hover:bg-accent-hover"
       }`}
     >
       {following ? "Following" : "Follow"}

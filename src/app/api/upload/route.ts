@@ -2,14 +2,14 @@ import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import { getSession } from "@/lib/auth";
 
-const MAX_SIZE = 50 * 1024 * 1024; // 50 MB
+const MAX_SIZE = 100 * 1024 * 1024; // 100 MB
 
 const ALLOWED: Record<string, string[]> = {
   image: ["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"],
-  product: ["application/pdf", "application/zip", "video/mp4", "application/octet-stream"],
+  product: ["application/pdf", "application/zip", "video/mp4", "video/webm", "video/quicktime", "application/octet-stream"],
   audio: ["audio/mpeg", "audio/mp4", "audio/wav", "audio/ogg", "audio/aac", "audio/x-wav"],
   chat: ["image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"],
-  video: ["video/mp4", "video/webm", "video/quicktime", "video/ogg"],
+  video: ["video/mp4", "video/webm", "video/quicktime", "video/ogg", "video/x-matroska", "video/avi", "video/x-m4v", "video/m4v", "video/3gpp"],
 };
 
 export async function POST(request: Request) {
@@ -21,8 +21,6 @@ export async function POST(request: Request) {
   const formData = await request.formData();
   const file = formData.get("file") as File | null;
   const rawType = (formData.get("type") as string | null) ?? "image";
-  // Only accept known upload types — rawType is user input and is used as a
-  // directory name below, so anything else must be rejected.
   const type = Object.hasOwn(ALLOWED, rawType) ? rawType : "image";
 
   if (!file || file.size === 0) {
@@ -30,21 +28,26 @@ export async function POST(request: Request) {
   }
 
   if (file.size > MAX_SIZE) {
-    return Response.json({ error: "File too large (max 50 MB)" }, { status: 400 });
+    return Response.json({ error: "File too large (max 100 MB)" }, { status: 400 });
   }
 
   const allowed = ALLOWED[type];
-  if (!allowed.includes(file.type)) {
+  const rawExt = file.name.includes(".") ? file.name.split(".").pop()! : "";
+  const cleanExt = rawExt.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  const isVideoUpload = type === "video" || type === "product";
+  const isVideoExt = ["mp4", "webm", "mov", "avi", "mkv", "m4v"].includes(cleanExt);
+  const isAllowedMime = allowed.includes(file.type) || (isVideoUpload && (file.type.startsWith("video/") || isVideoExt));
+
+  if (!isAllowedMime) {
     return Response.json(
-      { error: `File type "${file.type}" is not allowed for upload type "${type}"` },
+      { error: `File type "${file.type || cleanExt}" is not allowed for upload type "${type}"` },
       { status: 400 }
     );
   }
 
   // Keep only safe characters — the extension comes from the user-supplied
   // file name and ends up in a filesystem path.
-  const rawExt = file.name.includes(".") ? file.name.split(".").pop()! : "";
-  const cleanExt = rawExt.toLowerCase().replace(/[^a-z0-9]/g, "");
   const ext = cleanExt || "bin";
   const safeName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
   const uploadDir = join(process.cwd(), "public", "uploads", type);

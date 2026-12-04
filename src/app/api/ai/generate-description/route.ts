@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { callAI } from "@/lib/ai";
+import { getProductTypeMeta } from "@/lib/product-types";
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,21 +10,27 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Title is required" }, { status: 400 });
     }
 
-    const prompt = `You are an expert copywriter for a digital marketplace. 
-Generate a compelling, professional product description for the following product:
+    const typeMeta = getProductTypeMeta(type);
+
+    const prompt = `You are an expert copywriter for Ailexity Market, a premium digital marketplace.
+Generate a compelling, conversion-focused product description for the following product:
 
 Title: "${title}"
-Type: ${type} (e.g. ebook, course, or saas tool)
+Product Category: ${typeMeta.category}
+Product Type: ${typeMeta.label}
 Price: $${price || 0}
+Audience Guideline: ${typeMeta.sellerTip}
 
-The description should:
-1. Have an engaging opening hook
-2. List 3-4 key bullet points of what the user will get/learn
-3. End with a strong call to action
-4. Be formatted in clear Markdown
-5. Keep it under 250 words
+The description must:
+1. Start with an engaging, hook-driven opening highlighting the concrete problem it solves.
+2. List 3-4 bullet points detailing specific deliverables, workflows, or outcomes.
+3. Include clear details on compatibility, format, and what's included.
+4. End with an energetic call to action.
+5. Avoid exaggerated income claims; promise concrete, achievable, and practical value.
+6. Formatted cleanly with Markdown bullet points and bold highlights.
+7. Keep it between 120 and 220 words.
 
-Return ONLY the markdown description text, without any additional conversational text or JSON wrapping.`;
+Return ONLY the markdown description text, without any conversational preamble or JSON wrappers.`;
 
     // Note: Our shared callAI utility expects ChatMessage[]
     const reply = await callAI([{ role: "user", content: prompt }]);

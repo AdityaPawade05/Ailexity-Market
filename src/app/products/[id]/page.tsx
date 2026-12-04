@@ -5,6 +5,8 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { StarRating } from "@/components/StarRating";
+import { getVideoEmbedInfo } from "@/lib/video";
+import { getProductTypeMeta, getCategoryMeta } from "@/lib/product-types";
 
 type Product = {
   id: string;
@@ -16,6 +18,7 @@ type Product = {
   fileUrl: string | null;
   duration?: string | null;
   pages?: number | null;
+  courseContent?: string | null;
   published: boolean;
   seller?: { id: string; name: string } | null;
 };
@@ -61,6 +64,9 @@ function ProductContent() {
   const [couponError, setCouponError] = useState("");
   const [discountedPrice, setDiscountedPrice] = useState<number | null>(null);
 
+  const [activeVideoUrl, setActiveVideoUrl] = useState<string>("");
+  const [activeVideoTitle, setActiveVideoTitle] = useState<string>("");
+
   useEffect(() => {
     fetch(`/api/products/${params.id}`)
       .then((res) => {
@@ -68,7 +74,18 @@ function ProductContent() {
         if (!res.ok) throw new Error("Not found");
         return res.json();
       })
-      .then(setProduct)
+      .then((data: Product) => {
+        setProduct(data);
+        if (data.courseContent) {
+          try {
+            const raw = typeof data.courseContent === "string" ? JSON.parse(data.courseContent) : data.courseContent;
+            if (Array.isArray(raw) && raw.length > 0 && raw[0].videoUrl) {
+              setActiveVideoUrl(raw[0].videoUrl);
+              setActiveVideoTitle(raw[0].title || "Lesson 1");
+            }
+          } catch {}
+        }
+      })
       .catch(() => setProduct(null))
       .finally(() => setLoading(false));
   }, [params.id]);
@@ -279,7 +296,7 @@ function ProductContent() {
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <div className="h-96 animate-pulse rounded-2xl bg-zinc-200" />
+        <div className="h-96 animate-pulse border-2 border-ink/20 bg-paper-alt" />
       </div>
     );
   }
@@ -287,8 +304,8 @@ function ProductContent() {
   if (!product) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-        <h2 className="text-xl font-semibold text-zinc-900">Product not found</h2>
-        <Link href="/products" className="mt-4 inline-block text-amber-600 hover:text-amber-700">
+        <h2 className="text-xl font-semibold text-ink">Product not found</h2>
+        <Link href="/products" className="mt-4 inline-block text-accent hover:text-accent-hover">
           Back to marketplace
         </Link>
       </div>
@@ -297,12 +314,14 @@ function ProductContent() {
 
   const isOwner = user?.id === product.seller?.id;
   const isAdmin = user?.role === "admin";
+  const typeMeta = getProductTypeMeta(product.type);
+  const categoryMeta = getCategoryMeta(typeMeta.categoryId);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <div className="flex flex-col gap-8 lg:flex-row">
         <div className="lg:w-1/2">
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-zinc-100">
+          <div className="relative aspect-video overflow-hidden border-2 border-ink bg-paper-alt shadow-[4px_4px_0_0_var(--ink)]">
             {product.imageUrl ? (
               <img
                 src={product.imageUrl}
@@ -310,50 +329,65 @@ function ProductContent() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 text-6xl">
-                {product.type === "ebook" ? "📚" : "🎓"}
+              <div className="flex h-full items-center justify-center bg-paper-alt text-6xl">
+                {typeMeta.icon}
               </div>
             )}
           </div>
         </div>
         <div className="lg:w-1/2">
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
-            {product.type}
-          </span>
-          <h1 className="mt-4 text-3xl font-bold text-zinc-900">{product.title}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="border-2 border-ink bg-paper px-3 py-1 text-xs font-extrabold tracking-wide text-ink flex items-center gap-1.5 shadow-[2px_2px_0_0_var(--ink)]">
+              <span>{typeMeta.icon}</span>
+              <span>{typeMeta.label}</span>
+            </span>
+            <span className="border border-ink/30 bg-paper-alt px-2.5 py-1 text-xs font-bold text-muted">
+              {typeMeta.category}
+            </span>
+          </div>
+          <h1 className="mt-4 text-3xl font-extrabold text-ink">{product.title}</h1>
           {product.seller && (
-            <p className="mt-2 text-zinc-600">by {product.seller.name}</p>
+            <p className="mt-2 text-muted font-medium">by {product.seller.name}</p>
           )}
           {reviewCount > 0 && avgRating !== null && (
             <a href="#reviews" className="mt-2 flex items-center gap-2">
               <StarRating value={avgRating} size={16} />
-              <span className="text-sm text-zinc-500">
+              <span className="text-sm text-muted">
                 {avgRating.toFixed(1)} · {reviewCount} review{reviewCount === 1 ? "" : "s"}
               </span>
             </a>
           )}
-          <div className="mt-4 flex gap-4 text-sm text-zinc-500">
+          <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold text-muted">
+            <span className="border border-ink/20 px-2 py-0.5 bg-paper">
+              📦 Delivery: {typeMeta.deliveryType}
+            </span>
             {product.duration && <span>⏱ {product.duration}</span>}
             {product.pages && <span>📄 {product.pages} pages</span>}
           </div>
-          <p className="mt-6 text-zinc-600">{product.description}</p>
+          <p className="mt-5 text-muted leading-relaxed whitespace-pre-wrap">{product.description}</p>
+
+          {typeMeta.conditionalNotice && (
+            <div className="mt-4 border-2 border-warning bg-warning-contrast p-3 text-xs text-ink font-bold">
+              {typeMeta.conditionalNotice}
+            </div>
+          )}
           <div className="mt-8 flex items-center gap-4">
             {discountedPrice !== null ? (
               <>
-                <span className="text-3xl font-bold text-amber-600">
+                <span className="font-mono text-3xl font-extrabold tabular-nums text-accent">
                   ${discountedPrice.toFixed(2)}
                 </span>
-                <span className="text-lg text-zinc-400 line-through">
+                <span className="font-mono text-lg text-muted line-through">
                   ${product.price.toFixed(2)}
                 </span>
               </>
             ) : (
-              <span className="text-3xl font-bold text-amber-600">
+              <span className="font-mono text-3xl font-extrabold tabular-nums text-accent">
                 ${product.price.toFixed(2)}
               </span>
             )}
             {!product.published && (
-              <span className="rounded bg-zinc-200 px-2 py-1 text-xs text-zinc-600">
+              <span className="border-2 border-ink bg-paper-alt px-2 py-1 text-xs font-bold uppercase text-ink">
                 Draft
               </span>
             )}
@@ -370,41 +404,41 @@ function ProductContent() {
                   setDiscountedPrice(null);
                 }}
                 placeholder="Discount code"
-                className="w-40 rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-amber-400"
+                className="w-40 border-2 border-ink bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-accent"
               />
               <button
                 onClick={handleApplyCoupon}
                 disabled={couponStatus === "checking" || !couponInput.trim()}
-                className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-50"
+                className="border-2 border-ink bg-paper px-4 py-2 text-sm font-bold text-ink hover:bg-paper-alt disabled:opacity-50"
               >
                 {couponStatus === "checking" ? "Checking..." : "Apply"}
               </button>
               {couponStatus === "applied" && (
-                <span className="text-sm text-emerald-600">Applied!</span>
+                <span className="text-sm text-success">Applied!</span>
               )}
               {couponStatus === "invalid" && (
-                <span className="text-sm text-rose-600">{couponError}</span>
+                <span className="text-sm text-danger">{couponError}</span>
               )}
             </div>
           )}
 
           {user && product.published && (
-            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <p className="text-sm font-semibold text-amber-800">🎁 Share & Earn!</p>
-              <p className="mt-1 text-xs text-amber-700">Recommend this {product.type} to others using your unique link below. For every 10 people who purchase from your link, you earn a free book!</p>
+            <div className="mt-6 border-2 border-accent bg-paper-alt p-4">
+              <p className="text-sm font-bold text-ink">🎁 Share &amp; Earn!</p>
+              <p className="mt-1 text-xs text-muted">Recommend this {product.type} to others using your unique link below. For every 10 people who purchase from your link, you earn a free book!</p>
               <div className="mt-3 flex items-center gap-2">
                 <input
                   type="text"
                   readOnly
                   value={`${origin}/products/${product.id}?ref=${user.id}`}
-                  className="flex-1 rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs text-zinc-600 outline-none"
+                  className="flex-1 border-2 border-ink bg-paper px-3 py-2 text-xs text-ink outline-none"
                 />
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(`${origin}/products/${product.id}?ref=${user.id}`);
                     alert("Link copied!");
                   }}
-                  className="rounded-lg bg-amber-200 px-4 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-300 transition-colors"
+                  className="border-2 border-ink bg-accent px-4 py-2 text-xs font-bold text-accent-contrast transition-colors hover:bg-accent-hover"
                 >
                   Copy
                 </button>
@@ -413,13 +447,13 @@ function ProductContent() {
           )}
 
           {error && (
-            <div className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</div>
+            <div className="mt-4 border-2 border-danger bg-danger-contrast p-3 text-sm text-danger">{error}</div>
           )}
 
           {!isOwner && !isAdmin && user && product.published && walletBalance !== null && walletBalance < (discountedPrice ?? product.price) && (
-            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+            <div className="mt-4 border-2 border-accent bg-paper-alt p-3 text-sm text-ink">
               ⚠️ Your wallet balance (${walletBalance.toFixed(2)}) is below the price of this item.{" "}
-              <Link href="/business/balances" className="font-semibold underline hover:text-amber-900">
+              <Link href="/business/balances" className="font-bold text-accent underline hover:text-accent-hover">
                 Top up your wallet
               </Link>{" "}
               to complete this purchase.
@@ -429,7 +463,7 @@ function ProductContent() {
           {(isOwner || isAdmin) ? (
             <Link
               href="/dashboard"
-              className="mt-6 inline-block rounded-lg bg-zinc-200 px-6 py-3 font-medium text-zinc-700 hover:bg-zinc-300"
+              className="mt-6 inline-block border-2 border-ink bg-paper-alt px-6 py-3 font-bold text-ink hover:bg-paper"
             >
               Manage in Dashboard
             </Link>
@@ -438,14 +472,14 @@ function ProductContent() {
               <button
                 onClick={handlePurchaseClick}
                 disabled={purchasing}
-                className="rounded-lg bg-amber-500 py-4 px-8 font-semibold text-white transition hover:bg-amber-600 disabled:opacity-50"
+                className="press border-2 border-ink bg-accent py-4 px-8 font-bold text-accent-contrast disabled:opacity-50"
               >
                 {purchasing ? "Processing..." : "Buy Now"}
               </button>
               {inCart ? (
                 <Link
                   href="/cart"
-                  className="rounded-lg border border-amber-300 bg-amber-50 py-4 px-8 font-semibold text-amber-700 transition hover:bg-amber-100"
+                  className="border-2 border-accent bg-paper-alt py-4 px-8 font-bold text-accent hover:bg-paper"
                 >
                   In Cart — View Cart
                 </Link>
@@ -453,7 +487,7 @@ function ProductContent() {
                 <button
                   onClick={handleAddToCart}
                   disabled={addingToCart}
-                  className="rounded-lg border border-zinc-300 bg-white py-4 px-8 font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:opacity-50"
+                  className="press border-2 border-ink bg-paper py-4 px-8 font-bold text-ink disabled:opacity-50"
                 >
                   {addingToCart ? "Adding..." : "Add to Cart"}
                 </button>
@@ -462,10 +496,10 @@ function ProductContent() {
                 onClick={handleToggleWishlist}
                 disabled={togglingWishlist}
                 title={inWishlist ? "Remove from saved" : "Save for later"}
-                className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white p-4 text-zinc-500 transition hover:bg-zinc-50 disabled:opacity-50"
+                className="flex items-center justify-center border-2 border-ink bg-paper p-4 text-ink transition-colors hover:bg-paper-alt disabled:opacity-50"
               >
                 <svg
-                  className={`h-5 w-5 ${inWishlist ? "text-rose-500" : ""}`}
+                  className={`h-5 w-5 ${inWishlist ? "text-danger" : ""}`}
                   viewBox="0 0 24 24"
                   fill={inWishlist ? "currentColor" : "none"}
                   stroke="currentColor"
@@ -479,26 +513,140 @@ function ProductContent() {
         </div>
       </div>
 
+      {/* Course Video Player & Curriculum Explorer */}
+      {(() => {
+        let parsedCourseModules: { title: string; videoUrl: string }[] = [];
+        if (product.courseContent) {
+          try {
+            const raw = typeof product.courseContent === "string" ? JSON.parse(product.courseContent) : product.courseContent;
+            if (Array.isArray(raw)) parsedCourseModules = raw;
+          } catch {}
+        }
+
+        if (product.type !== "course" || parsedCourseModules.length === 0) return null;
+
+        return (
+          <div className="mt-12 border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_0_var(--ink)]">
+            <div className="flex items-center justify-between border-b-2 border-ink pb-4 mb-6">
+              <div>
+                <span className="border-2 border-ink bg-accent px-2.5 py-0.5 text-xs font-black text-accent-contrast uppercase">
+                  Course Video Curriculum
+                </span>
+                <h2 className="text-2xl font-extrabold text-ink mt-2">
+                  {parsedCourseModules.length} Video Lecture{parsedCourseModules.length === 1 ? "" : "s"} Included
+                </h2>
+              </div>
+            </div>
+
+            {/* Video Player */}
+            <div className="space-y-4">
+              {activeVideoUrl ? (
+                (() => {
+                  const { isDirect, embedUrl } = getVideoEmbedInfo(activeVideoUrl);
+                  return (
+                    <div className="border-2 border-ink bg-black p-2 shadow-[4px_4px_0_0_var(--ink)]">
+                      <div className="flex items-center justify-between text-xs font-bold text-paper mb-2 px-2">
+                        <span className="text-accent truncate">Now Playing: {activeVideoTitle || "Lecture Video"}</span>
+                        <a
+                          href={activeVideoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-paper/80 hover:text-accent underline text-[11px] font-bold shrink-0 ml-2"
+                        >
+                          Open External Link ↗
+                        </a>
+                      </div>
+
+                      {isDirect ? (
+                        <video
+                          key={activeVideoUrl}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video border border-paper/20 bg-black"
+                        >
+                          <source src={embedUrl} type="video/mp4" />
+                          <source src={embedUrl} type="video/webm" />
+                          <source src={embedUrl} />
+                          Your browser does not support HTML5 video player.
+                        </video>
+                      ) : (
+                        <div className="relative aspect-video w-full overflow-hidden border border-paper/20 bg-black">
+                          <iframe
+                            key={embedUrl}
+                            src={embedUrl}
+                            className="h-full w-full border-none"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()
+              ) : (
+                <div className="border-2 border-ink bg-paper-alt p-6 text-center text-sm font-bold text-ink">
+                  Select a video lecture below to start watching
+                </div>
+              )}
+
+              {/* Module List */}
+              <div className="space-y-2.5 mt-4">
+                {parsedCourseModules.map((module: any, idx: number) => {
+                  const modUrl = module.videoUrl || module.url || module.video || module.link || "";
+                  return (
+                    <div
+                      key={idx}
+                      onClick={() => {
+                        if (modUrl) {
+                          setActiveVideoUrl(modUrl);
+                          setActiveVideoTitle(module.title || `Lesson ${idx + 1}`);
+                        }
+                      }}
+                      className={`flex items-center justify-between gap-3 border-2 border-ink p-3.5 cursor-pointer transition-all ${
+                        activeVideoUrl === modUrl
+                          ? "bg-accent/20 border-accent shadow-[3px_3px_0_0_var(--accent)]"
+                          : "bg-paper hover:bg-paper-alt shadow-[2px_2px_0_0_var(--ink)]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-ink bg-accent font-black text-xs text-accent-contrast">
+                          {idx + 1}
+                        </span>
+                        <p className="font-bold text-sm text-ink truncate">{module.title || `Lesson ${idx + 1}`}</p>
+                      </div>
+                      <button className="shrink-0 border-2 border-ink bg-paper px-3 py-1 text-xs font-bold text-ink hover:bg-accent hover:text-accent-contrast transition-colors">
+                        {activeVideoUrl === modUrl ? "▶ Playing" : "Play Lecture"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Reviews */}
-      <div id="reviews" className="mt-16 border-t border-zinc-200 pt-10">
+      <div id="reviews" className="mt-16 border-t-2 border-ink pt-10">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <h2 className="text-2xl font-bold text-zinc-900">
-            Reviews {reviewCount > 0 && <span className="text-zinc-400 font-normal">({reviewCount})</span>}
+          <h2 className="text-2xl font-extrabold text-ink">
+            Reviews {reviewCount > 0 && <span className="font-normal text-muted">({reviewCount})</span>}
           </h2>
           {avgRating !== null && (
             <div className="flex items-center gap-2">
               <StarRating value={avgRating} size={18} />
-              <span className="font-semibold text-zinc-900">{avgRating.toFixed(1)}</span>
+              <span className="font-bold text-ink">{avgRating.toFixed(1)}</span>
             </div>
           )}
         </div>
 
         {user && !isOwner && (
-          <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-4">
+          <div className="mt-6 border-2 border-ink bg-paper p-4">
             {!showReviewForm && !myReview && (
               <button
                 onClick={() => setShowReviewForm(true)}
-                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                className="press border-2 border-ink bg-accent px-4 py-2 text-sm font-bold text-accent-contrast"
               >
                 Write a review
               </button>
@@ -506,12 +654,12 @@ function ProductContent() {
 
             {myReview && !showReviewForm && (
               <div className="flex items-center justify-between">
-                <p className="text-sm text-zinc-600">You reviewed this product.</p>
+                <p className="text-sm text-muted">You reviewed this product.</p>
                 <div className="flex gap-3">
-                  <button onClick={() => setShowReviewForm(true)} className="text-sm font-medium text-amber-600 hover:underline">
+                  <button onClick={() => setShowReviewForm(true)} className="text-sm font-bold text-accent hover:underline">
                     Edit
                   </button>
-                  <button onClick={handleDeleteReview} className="text-sm font-medium text-rose-600 hover:underline">
+                  <button onClick={handleDeleteReview} className="text-sm font-bold text-danger hover:underline">
                     Delete
                   </button>
                 </div>
@@ -520,7 +668,7 @@ function ProductContent() {
 
             {showReviewForm && (
               <div>
-                <p className="text-sm font-medium text-zinc-700 mb-2">Your rating</p>
+                <p className="mb-2 text-sm font-medium text-ink">Your rating</p>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
@@ -541,20 +689,20 @@ function ProductContent() {
                   onChange={(e) => setReviewForm((f) => ({ ...f, comment: e.target.value }))}
                   placeholder="Share your thoughts about this product (optional)"
                   rows={3}
-                  className="mt-3 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-amber-400"
+                  className="mt-3 w-full border-2 border-ink bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-accent"
                 />
-                {reviewError && <p className="mt-2 text-sm text-rose-600">{reviewError}</p>}
+                {reviewError && <p className="mt-2 text-sm text-danger">{reviewError}</p>}
                 <div className="mt-3 flex gap-3">
                   <button
                     onClick={handleSubmitReview}
                     disabled={submittingReview}
-                    className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+                    className="press border-2 border-ink bg-accent px-4 py-2 text-sm font-bold text-accent-contrast disabled:opacity-50"
                   >
                     {submittingReview ? "Saving..." : myReview ? "Update review" : "Submit review"}
                   </button>
                   <button
                     onClick={() => setShowReviewForm(false)}
-                    className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-100"
+                    className="border-2 border-ink bg-paper px-4 py-2 text-sm font-medium text-ink hover:bg-paper-alt"
                   >
                     Cancel
                   </button>
@@ -566,12 +714,12 @@ function ProductContent() {
 
         <div className="mt-6 space-y-4">
           {reviews.length === 0 ? (
-            <p className="text-sm text-zinc-500">No reviews yet.</p>
+            <p className="text-sm text-muted">No reviews yet.</p>
           ) : (
             reviews.map((r) => (
-              <div key={r.id} className="rounded-xl border border-zinc-200 bg-white p-4">
+              <div key={r.id} className="border-2 border-ink bg-paper p-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-xs font-bold text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden border-2 border-ink bg-accent text-xs font-bold text-accent-contrast">
                     {r.user.avatar ? (
                       <img src={r.user.avatar} alt="" className="h-full w-full object-cover" />
                     ) : (
@@ -579,14 +727,14 @@ function ProductContent() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-zinc-900">{r.user.name}</p>
+                    <p className="text-sm font-medium text-ink">{r.user.name}</p>
                     <div className="flex items-center gap-2">
                       <StarRating value={r.rating} size={13} />
-                      <span className="text-xs text-zinc-400">{new Date(r.createdAt).toLocaleDateString()}</span>
+                      <span className="text-xs text-muted">{new Date(r.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
                 </div>
-                {r.comment && <p className="mt-3 text-sm text-zinc-600">{r.comment}</p>}
+                {r.comment && <p className="mt-3 text-sm text-muted">{r.comment}</p>}
               </div>
             ))
           )}
@@ -601,7 +749,7 @@ export default function ProductPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[60vh] items-center justify-center">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-accent border-t-transparent" />
         </div>
       }
     >

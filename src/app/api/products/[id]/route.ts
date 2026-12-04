@@ -66,6 +66,11 @@ export async function PATCH(
       price = parsedPrice;
     }
 
+    let courseContentUpdate: string | null | undefined = undefined;
+    if (body.courseContent !== undefined) {
+      courseContentUpdate = typeof body.courseContent === "string" ? body.courseContent : JSON.stringify(body.courseContent);
+    }
+
     const updated = await prisma.product.update({
       where: { id },
       data: {
@@ -78,6 +83,7 @@ export async function PATCH(
         audioUrl: body.audioUrl ?? product.audioUrl,
         duration: body.duration ?? product.duration,
         pages: body.pages != null ? parseInt(body.pages, 10) || null : product.pages,
+        courseContent: courseContentUpdate !== undefined ? courseContentUpdate : product.courseContent,
         published: body.published ?? product.published,
       },
     });

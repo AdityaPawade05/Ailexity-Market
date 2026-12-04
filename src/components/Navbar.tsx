@@ -45,20 +45,21 @@ export function Navbar() {
     return pathname.startsWith(path);
   }
 
-  const iconBtn =
-    "p-2 rounded-sm border-2 border-transparent transition-colors";
-  const iconBtnState = (active: boolean) =>
-    active ? "bg-foreground text-background" : "text-muted hover:border-foreground hover:text-foreground";
-
   return (
     <>
-      <nav className="sticky top-0 z-50 border-b-2 border-foreground bg-background">
+      <nav className="sticky top-0 z-50 border-b-2 border-accent bg-ink text-paper">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           {/* ─── Logo ─── */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <span className="h-2.5 w-2.5 bg-accent" />
-            <span className="text-xl font-black uppercase tracking-tight text-foreground">Ailexity</span>
-            <span className="text-lg font-medium text-muted hidden sm:inline">Market</span>
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
+            <div className="flex h-8 w-8 items-center justify-center border-2 border-paper bg-accent text-accent-contrast shadow-[2px_2px_0_0_rgba(255,255,255,0.8)] transition-transform group-hover:scale-105">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 19h4.5l2.2-4h6.6l2.2 4H22L12 2zm-1.8 10L12 7.2l1.8 4.8h-3.6z" />
+              </svg>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-lg font-black tracking-wider text-paper">AILEXITY</span>
+              <span className="hidden text-[10px] font-extrabold uppercase tracking-widest text-accent sm:inline-block border border-accent/60 bg-accent/10 px-1.5 py-0.5">MARKET</span>
+            </div>
           </Link>
 
           {/* ─── Search Bar (Desktop) ─── */}
@@ -68,8 +69,8 @@ export function Navbar() {
           >
             <div className="relative w-full">
               <svg
-                className={`absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors ${
-                  searchFocused ? "text-accent" : "text-muted"
+                className={`absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transition-colors ${
+                  searchFocused ? "text-accent" : "text-ink/50"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -83,27 +84,27 @@ export function Navbar() {
                 placeholder="Search"
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setSearchFocused(false)}
-                className={`w-full rounded-sm border-2 py-2 pl-9 pr-4 text-sm bg-background placeholder-muted outline-none transition-colors ${
-                  searchFocused ? "border-accent" : "border-foreground/20 hover:border-foreground/40"
+                className={`w-full border-2 bg-paper py-1.5 pl-9 pr-4 text-sm text-ink placeholder-ink/40 outline-none transition-colors ${
+                  searchFocused ? "border-accent" : "border-paper"
                 }`}
               />
             </div>
           </form>
 
           {/* ─── Nav Icons (Right) ─── */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             {loading ? (
               <div className="flex items-center gap-2">
-                <div className="h-6 w-6 rounded-sm bg-line animate-pulse" />
-                <div className="h-6 w-6 rounded-sm bg-line animate-pulse" />
-                <div className="h-8 w-8 rounded-sm bg-line animate-pulse" />
+                <div className="h-6 w-6 animate-pulse border-2 border-paper/30 bg-paper/10" />
+                <div className="h-6 w-6 animate-pulse border-2 border-paper/30 bg-paper/10" />
+                <div className="h-8 w-8 animate-pulse border-2 border-paper/30 bg-paper/10" />
               </div>
             ) : user ? (
               <>
                 {/* Mobile search toggle */}
                 <button
                   onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-                  className={`sm:hidden ${iconBtn} ${iconBtnState(false)}`}
+                  className="p-2 text-paper/70 transition-colors hover:text-accent sm:hidden"
                   aria-label="Search"
                 >
                   <svg className="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -114,7 +115,9 @@ export function Navbar() {
                 {/* Home */}
                 <Link
                   href="/"
-                  className={`${iconBtn} ${iconBtnState(isActive("/") && pathname === "/")}`}
+                  className={`p-2 transition-colors ${
+                    isActive("/") && pathname === "/" ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Home"
                 >
                   {isActive("/") && pathname === "/" ? (
@@ -131,7 +134,9 @@ export function Navbar() {
                 {/* Discover */}
                 <Link
                   href="/products"
-                  className={`${iconBtn} ${iconBtnState(isActive("/products"))}`}
+                  className={`p-2 transition-colors ${
+                    isActive("/products") ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Discover"
                 >
                   {isActive("/products") ? (
@@ -148,7 +153,9 @@ export function Navbar() {
                 {/* Communities */}
                 <Link
                   href="/communities"
-                  className={`${iconBtn} ${iconBtnState(isActive("/communities"))}`}
+                  className={`p-2 transition-colors ${
+                    isActive("/communities") ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Communities"
                 >
                   {isActive("/communities") ? (
@@ -165,14 +172,16 @@ export function Navbar() {
                 {/* Messages */}
                 <Link
                   href="/messages"
-                  className={`relative ${iconBtn} ${iconBtnState(isActive("/messages"))}`}
+                  className={`relative p-2 transition-colors ${
+                    isActive("/messages") ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Messages"
                 >
                   <svg className="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                   {unreadMessageCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-sm border border-foreground bg-accent px-1 text-[10px] font-bold text-background">
+                    <span className="absolute right-0 top-0.5 flex h-4 min-w-4 items-center justify-center border border-ink bg-accent px-1 text-[10px] font-bold text-accent-contrast">
                       {unreadMessageCount > 9 ? "9+" : unreadMessageCount}
                     </span>
                   )}
@@ -181,14 +190,16 @@ export function Navbar() {
                 {/* Wishlist */}
                 <Link
                   href="/wishlist"
-                  className={`relative ${iconBtn} ${iconBtnState(isActive("/wishlist"))}`}
+                  className={`relative p-2 transition-colors ${
+                    isActive("/wishlist") ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Saved"
                 >
                   <svg className="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 10-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                   {wishlistCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-sm border border-foreground bg-accent px-1 text-[10px] font-bold text-background">
+                    <span className="absolute right-0 top-0.5 flex h-4 min-w-4 items-center justify-center border border-ink bg-accent px-1 text-[10px] font-bold text-accent-contrast">
                       {wishlistCount > 9 ? "9+" : wishlistCount}
                     </span>
                   )}
@@ -197,14 +208,16 @@ export function Navbar() {
                 {/* Cart */}
                 <Link
                   href="/cart"
-                  className={`relative ${iconBtn} ${iconBtnState(isActive("/cart"))}`}
+                  className={`relative p-2 transition-colors ${
+                    isActive("/cart") ? "text-accent" : "text-paper/70 hover:text-paper"
+                  }`}
                   title="Cart"
                 >
                   <svg className="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.994-4.694 2.602-7.152.078-.316-.145-.598-.472-.598H5.106M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                   </svg>
                   {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-sm border border-foreground bg-accent px-1 text-[10px] font-bold text-background">
+                    <span className="absolute right-0 top-0.5 flex h-4 min-w-4 items-center justify-center border border-ink bg-accent px-1 text-[10px] font-bold text-accent-contrast">
                       {cartCount > 9 ? "9+" : cartCount}
                     </span>
                   )}
@@ -214,16 +227,14 @@ export function Navbar() {
                 <Link
                   href="/business/balances"
                   title="Wallet balance"
-                  className={`flex items-center gap-1.5 rounded-sm border-2 px-2.5 py-1.5 text-sm font-bold transition-colors ${
-                    isActive("/business/balances")
-                      ? "bg-foreground text-background border-foreground"
-                      : "text-foreground border-transparent hover:border-foreground"
+                  className={`ml-1 flex items-center gap-1.5 border-2 px-2.5 py-1 text-sm font-bold transition-colors ${
+                    isActive("/business/balances") ? "border-accent text-accent" : "border-paper/25 text-paper hover:border-paper/60"
                   }`}
                 >
-                  <svg className="h-[18px] w-[18px] text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                  <svg className="h-[16px] w-[16px] text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9v3" />
                   </svg>
-                  <span className="hidden sm:inline font-mono tabular-nums">
+                  <span className="hidden font-mono tabular-nums sm:inline">
                     {walletBalance === null ? "—" : `$${walletBalance.toFixed(2)}`}
                   </span>
                 </Link>
@@ -231,7 +242,7 @@ export function Navbar() {
                 {/* Create / Add new */}
                 <Link
                   href="/dashboard/new"
-                  className={`${iconBtn} ${iconBtnState(false)}`}
+                  className="p-2 text-paper/70 transition-colors hover:text-paper"
                   title="Create"
                 >
                   <svg className="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -243,10 +254,8 @@ export function Navbar() {
                 {user.role === "admin" && (
                   <Link
                     href="/admin"
-                    className={`p-2 rounded-sm border-2 border-transparent transition-colors ${
-                      isActive("/admin")
-                        ? "bg-rose-600 text-white"
-                        : "text-muted hover:border-rose-600 hover:text-rose-600"
+                    className={`p-2 transition-colors ${
+                      isActive("/admin") ? "text-danger" : "text-paper/70 hover:text-danger"
                     }`}
                     title="Admin"
                   >
@@ -257,23 +266,21 @@ export function Navbar() {
                 )}
 
                 {/* Divider */}
-                <div className="mx-1 h-6 w-px bg-line hidden sm:block" />
+                <div className="mx-1 h-6 w-px bg-paper/20 hidden sm:block" />
 
                 {/* Profile avatar + dropdown */}
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setDropdownOpen(!dropdownOpen)}
-                    className={`rounded-sm border-2 p-[2px] transition-colors ${
-                      dropdownOpen || isActive("/profile")
-                        ? "border-foreground"
-                        : "border-transparent hover:border-foreground/40"
+                    className={`border-2 p-0.5 transition-colors ${
+                      dropdownOpen || isActive("/profile") ? "border-accent" : "border-transparent hover:border-paper/50"
                     }`}
                     aria-label="Profile menu"
                   >
                     {user.avatar ? (
-                      <img src={user.avatar} className="h-7 w-7 rounded-sm object-cover" alt="" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+                      <img src={user.avatar} className="h-6 w-6 object-cover" alt="" crossOrigin="anonymous" referrerPolicy="no-referrer" />
                     ) : (
-                      <div className="h-7 w-7 rounded-sm bg-foreground flex items-center justify-center text-xs font-bold text-background">
+                      <div className="flex h-6 w-6 items-center justify-center bg-accent text-xs font-bold text-accent-contrast">
                         {user.name?.charAt(0) || "U"}
                       </div>
                     )}
@@ -281,22 +288,22 @@ export function Navbar() {
 
                   {dropdownOpen && (
                     <div
-                      className="absolute right-0 mt-3 w-60 rounded-sm border-2 border-foreground bg-background py-2 shadow-hard-ink z-50"
+                      className="absolute right-0 z-50 mt-3 w-60 border-2 border-ink bg-paper py-2 text-ink shadow-[6px_6px_0_0_var(--ink)]"
                       style={{ animation: "fadeIn 0.15s ease-out" }}
                     >
                       {/* User info header */}
-                      <div className="px-4 py-3 border-b-2 border-foreground">
+                      <div className="border-b-2 border-ink px-4 py-3">
                         <div className="flex items-center gap-3">
                           {user.avatar ? (
-                            <img src={user.avatar} className="h-10 w-10 rounded-sm object-cover" alt="" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+                            <img src={user.avatar} className="h-10 w-10 border-2 border-ink object-cover" alt="" crossOrigin="anonymous" referrerPolicy="no-referrer" />
                           ) : (
-                            <div className="h-10 w-10 rounded-sm bg-foreground flex items-center justify-center text-sm font-bold text-background">
+                            <div className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-accent text-sm font-bold text-accent-contrast">
                               {user.name?.charAt(0) || "U"}
                             </div>
                           )}
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-foreground truncate">{user.name}</p>
-                            <p className="text-[11px] text-muted truncate font-mono">{user.email}</p>
+                            <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+                            <p className="truncate text-[11px] text-muted">{user.email}</p>
                           </div>
                         </div>
                       </div>
@@ -305,9 +312,9 @@ export function Navbar() {
                         <Link
                           href="/profile"
                           onClick={() => setDropdownOpen(false)}
-                          className="group flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-foreground hover:text-background transition-colors"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-paper-alt"
                         >
-                          <svg className="h-[18px] w-[18px] text-muted group-hover:text-background" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                          <svg className="h-4.5 w-4.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                           </svg>
                           Profile
@@ -316,9 +323,9 @@ export function Navbar() {
                         <Link
                           href="/dashboard"
                           onClick={() => setDropdownOpen(false)}
-                          className="group flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-foreground hover:text-background transition-colors"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-paper-alt"
                         >
-                          <svg className="h-[18px] w-[18px] text-muted group-hover:text-background" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                          <svg className="h-4.5 w-4.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                           </svg>
                           Dashboard
@@ -327,16 +334,16 @@ export function Navbar() {
                         <Link
                           href="/library"
                           onClick={() => setDropdownOpen(false)}
-                          className="group flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-foreground hover:text-background transition-colors"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-paper-alt"
                         >
-                          <svg className="h-[18px] w-[18px] text-muted group-hover:text-background" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                          <svg className="h-4.5 w-4.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                           </svg>
                           My Library
                         </Link>
                       </div>
 
-                      <hr className="my-1 border-line" />
+                      <hr className="my-1 border-ink/15" />
 
                       <div className="py-1">
                         <button
@@ -344,9 +351,9 @@ export function Navbar() {
                             setDropdownOpen(false);
                             handleLogout();
                           }}
-                          className="group flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-red-600 hover:text-white transition-colors"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-ink transition-colors hover:bg-danger hover:text-danger-contrast"
                         >
-                          <svg className="h-[18px] w-[18px] text-muted group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                          <svg className="h-4.5 w-4.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
                           </svg>
                           Log out
@@ -361,13 +368,13 @@ export function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="rounded-sm px-4 py-2 text-sm font-bold text-foreground border-2 border-transparent hover:border-foreground transition-colors"
+                  className="px-4 py-2 text-sm font-semibold text-paper/80 transition-colors hover:text-paper"
                 >
                   Log in
                 </Link>
                 <Link
                   href="/register"
-                  className="btn-structural rounded-sm border-2 border-foreground bg-accent px-5 py-2 text-sm font-bold text-background shadow-hard-sm"
+                  className="press border-2 border-ink bg-accent px-5 py-2 text-sm font-bold text-accent-contrast"
                 >
                   Sign up
                 </Link>
@@ -380,12 +387,12 @@ export function Navbar() {
       {/* ─── Mobile search overlay ─── */}
       {mobileSearchOpen && (
         <div
-          className="sm:hidden fixed inset-x-0 top-14 z-40 bg-background border-b-2 border-foreground px-4 py-3"
+          className="fixed inset-x-0 top-14 z-40 border-b-2 border-accent bg-ink px-4 py-3 sm:hidden"
           style={{ animation: "fadeIn 0.12s ease-out" }}
         >
           <form onSubmit={handleSearch} className="relative">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted"
+              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -397,7 +404,7 @@ export function Navbar() {
               type="search"
               placeholder="Search"
               autoFocus
-              className="w-full rounded-sm border-2 border-foreground/20 bg-background py-2.5 pl-9 pr-4 text-sm placeholder-muted outline-none focus:border-accent"
+              className="w-full border-2 border-paper bg-paper py-2.5 pl-9 pr-4 text-sm text-ink placeholder-ink/40 outline-none focus:border-accent"
             />
           </form>
         </div>

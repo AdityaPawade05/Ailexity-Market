@@ -7,7 +7,7 @@ export function StarRating({ value, size = 16 }: { value: number; size?: number 
           width={size}
           height={size}
           viewBox="0 0 20 20"
-          fill={n <= Math.round(value) ? "#111112" : "#d4d4d8"}
+          fill={n <= Math.round(value) ? "#f59e0b" : "#e4e4e7"}
         >
           <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1 1 5.8L10 14.77l-5.21 2.75 1-5.8-4.21-4.1 5.82-.85L10 1.5z" />
         </svg>

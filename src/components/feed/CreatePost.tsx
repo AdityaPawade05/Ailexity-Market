@@ -135,7 +135,7 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
   }
 
   const avatar = (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-amber-100 to-orange-100 text-lg font-semibold text-amber-800">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border-2 border-ink bg-accent text-lg font-semibold text-accent-contrast">
       {user?.avatar ? (
         <img src={user.avatar} alt="" className="h-full w-full object-cover" />
       ) : (
@@ -171,24 +171,24 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
       />
 
       {/* ─── Collapsed card (Facebook-style) ─── */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_var(--ink)]">
         <div className="flex items-center gap-3">
           {avatar}
           <button
             type="button"
             onClick={() => openComposer()}
-            className="flex-1 rounded-full bg-zinc-100 px-5 py-2.5 text-left text-[15px] text-zinc-500 transition-colors hover:bg-zinc-200"
+            className="flex-1 border-2 border-ink bg-paper-alt px-5 py-2.5 text-left text-[15px] text-muted transition-colors hover:bg-paper"
           >
             What&apos;s on your mind{user?.name ? `, ${user.name.split(" ")[0]}` : ""}?
           </button>
         </div>
-        <div className="mt-3 flex border-t border-zinc-100 pt-2">
+        <div className="mt-3 flex border-t border-ink/15 pt-2">
           <button
             type="button"
             onClick={() => openComposer("image")}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-zinc-600 transition-colors hover:bg-zinc-50"
+            className="flex flex-1 items-center justify-center gap-2 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper-alt"
           >
-            <svg className="h-6 w-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 text-success" fill="currentColor" viewBox="0 0 24 24">
               <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 11a2 2 0 110-4 2 2 0 010 4zm-2.5 7l3.5-4.5 2.5 3 3.5-4.5L20 18H6z" />
             </svg>
             Photo
@@ -196,9 +196,9 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
           <button
             type="button"
             onClick={() => openComposer("video")}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-zinc-600 transition-colors hover:bg-zinc-50"
+            className="flex flex-1 items-center justify-center gap-2 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper-alt"
           >
-            <svg className="h-6 w-6 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 text-danger" fill="currentColor" viewBox="0 0 24 24">
               <path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z" />
             </svg>
             Reel / Video
@@ -209,21 +209,21 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
       {/* ─── Composer modal ─── */}
       {open && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
           onClick={() => setOpen(false)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden border-2 border-ink bg-paper shadow-[8px_8px_0_0_var(--ink)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="relative border-b border-zinc-200 px-5 py-4 text-center">
-              <h2 className="text-base font-bold text-zinc-900">Create post</h2>
+            <div className="relative border-b-2 border-ink px-5 py-4 text-center">
+              <h2 className="text-base font-bold text-ink">Create post</h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-100 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-700"
+                className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper text-ink transition-colors hover:bg-paper-alt"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -244,8 +244,8 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
               <div className="flex items-center gap-3">
                 {avatar}
                 <div>
-                  <p className="text-sm font-semibold text-zinc-900">{user?.name || "You"}</p>
-                  <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] font-medium text-zinc-500">
+                  <p className="text-sm font-semibold text-ink">{user?.name || "You"}</p>
+                  <span className="inline-flex items-center gap-1 border border-ink px-1.5 py-0.5 text-[11px] font-medium text-ink">
                     <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z" />
                       <circle cx="12" cy="10" r="3" />
@@ -261,17 +261,17 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
                 onChange={(e) => setContent(e.target.value)}
                 placeholder={`What's on your mind${user?.name ? `, ${user.name.split(" ")[0]}` : ""}?`}
                 rows={media ? 3 : 5}
-                className="mt-3 w-full resize-none border-0 p-0 text-lg text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-0"
+                className="mt-3 w-full resize-none border-0 p-0 text-lg text-ink placeholder-muted focus:outline-none focus:ring-0"
               />
 
               {/* Media area */}
               {uploading ? (
-                <div className="mt-2 flex h-48 flex-col items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
-                  <p className="text-sm font-medium text-zinc-500">Uploading…</p>
+                <div className="mt-2 flex h-48 flex-col items-center justify-center gap-3 border-2 border-ink bg-paper-alt">
+                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-accent border-t-transparent" />
+                  <p className="text-sm font-medium text-muted">Uploading…</p>
                 </div>
               ) : media ? (
-                <div className="relative mt-2 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                <div className="relative mt-2 overflow-hidden border-2 border-ink bg-paper-alt">
                   {media.kind === "image" ? (
                     <img src={media.url} alt="Preview" className="max-h-80 w-full object-contain" />
                   ) : (
@@ -287,7 +287,7 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
                     type="button"
                     onClick={() => setMedia(null)}
                     aria-label="Remove media"
-                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-zinc-700 shadow transition-colors hover:bg-white"
+                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center border-2 border-ink bg-paper text-ink transition-colors hover:bg-paper-alt"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -298,40 +298,40 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
                 <button
                   type="button"
                   onClick={() => imageInputRef.current?.click()}
-                  className={`mt-2 flex h-40 w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed transition-colors ${
+                  className={`mt-2 flex h-40 w-full flex-col items-center justify-center gap-2 border-2 border-dashed transition-colors ${
                     dragging
-                      ? "border-amber-400 bg-amber-50"
-                      : "border-zinc-200 bg-zinc-50 hover:border-amber-300 hover:bg-amber-50/50"
+                      ? "border-accent bg-accent/10"
+                      : "border-ink/40 bg-paper-alt hover:border-accent hover:bg-accent/5"
                   }`}
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-200 text-zinc-600">
+                  <div className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-paper text-ink">
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
                   </div>
-                  <p className="text-sm font-semibold text-zinc-700">Add photos/videos</p>
-                  <p className="text-xs text-zinc-400">or drag and drop</p>
+                  <p className="text-sm font-semibold text-ink">Add photos/videos</p>
+                  <p className="text-xs text-muted">or drag and drop</p>
                 </button>
               )}
 
               {error && (
-                <div className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</div>
+                <div className="mt-3 border-2 border-danger bg-danger-contrast p-3 text-sm text-danger">{error}</div>
               )}
             </div>
 
             {/* Footer */}
-            <div className="border-t border-zinc-200 px-5 py-4">
-              <div className="flex items-center justify-between rounded-lg border border-zinc-200 px-4 py-2.5">
-                <span className="text-sm font-semibold text-zinc-700">Add to your post</span>
+            <div className="border-t-2 border-ink px-5 py-4">
+              <div className="flex items-center justify-between border-2 border-ink px-4 py-2.5">
+                <span className="text-sm font-semibold text-ink">Add to your post</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => imageInputRef.current?.click()}
                     disabled={uploading}
                     title="Photo"
-                    className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-zinc-100 disabled:opacity-50"
+                    className="flex h-9 w-9 items-center justify-center transition-colors hover:bg-paper-alt disabled:opacity-50"
                   >
-                    <svg className="h-6 w-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-6 w-6 text-success" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 11a2 2 0 110-4 2 2 0 010 4zm-2.5 7l3.5-4.5 2.5 3 3.5-4.5L20 18H6z" />
                     </svg>
                   </button>
@@ -340,9 +340,9 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
                     onClick={() => videoInputRef.current?.click()}
                     disabled={uploading}
                     title="Reel / Video"
-                    className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-zinc-100 disabled:opacity-50"
+                    className="flex h-9 w-9 items-center justify-center transition-colors hover:bg-paper-alt disabled:opacity-50"
                   >
-                    <svg className="h-6 w-6 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-6 w-6 text-danger" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z" />
                     </svg>
                   </button>
@@ -352,7 +352,7 @@ export function CreatePost({ onPost }: { onPost: (post: Post) => void }) {
                 type="button"
                 onClick={handleSubmit}
                 disabled={posting || uploading || (!content.trim() && !media)}
-                className="mt-3 w-full rounded-lg bg-amber-500 py-2.5 font-semibold text-white transition-colors hover:bg-amber-600 disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-400"
+                className="press mt-3 w-full border-2 border-ink bg-accent py-2.5 font-bold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-paper-alt disabled:text-muted disabled:opacity-60"
               >
                 {posting ? "Posting…" : "Post"}
               </button>

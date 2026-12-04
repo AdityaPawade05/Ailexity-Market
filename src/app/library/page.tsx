@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { getProductTypeMeta } from "@/lib/product-types";
 
 type Purchase = {
   id: string;
@@ -68,7 +69,7 @@ export default function LibraryPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <h1 className="text-3xl font-bold text-zinc-900">My Library</h1>
-      <p className="mt-2 text-zinc-600">Your purchased ebooks and courses</p>
+      <p className="mt-2 text-zinc-600">Your purchased tools, systems, courses, assets, and products</p>
 
       {loading ? (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -90,12 +91,12 @@ export default function LibraryPage() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {purchases.map((p) => {
             const refundEligible = !p.refunded && Date.now() - new Date(p.createdAt).getTime() <= REFUND_WINDOW_MS;
+            const typeMeta = getProductTypeMeta(p.product.type);
             return (
               <div
                 key={p.id}
-                className={`flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-sm transition ${
-                  p.refunded ? "border-zinc-200 opacity-60" : "border-zinc-200 hover:border-amber-200 hover:shadow-md"
-                }`}
+                className={`flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-sm transition ${p.refunded ? "border-zinc-200 opacity-60" : "border-zinc-200 hover:border-amber-200 hover:shadow-md"
+                  }`}
               >
                 {p.refunded ? (
                   <div className="flex gap-4">
@@ -104,7 +105,7 @@ export default function LibraryPage() {
                         <img src={p.product.imageUrl} alt={p.product.title} className="h-full w-full object-cover" />
                       ) : (
                         <div className="flex h-full items-center justify-center text-2xl">
-                          {p.product.type === "ebook" ? "📚" : "🎓"}
+                          {typeMeta.icon}
                         </div>
                       )}
                     </div>
@@ -123,18 +124,22 @@ export default function LibraryPage() {
                         <img src={p.product.imageUrl} alt={p.product.title} className="h-full w-full object-cover" />
                       ) : (
                         <div className="flex h-full items-center justify-center text-2xl">
-                          {p.product.type === "ebook" ? "📚" : "🎓"}
+                          {typeMeta.icon}
                         </div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-semibold text-zinc-900 truncate">{p.product.title}</h3>
+                      <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700">
+                        <span>{typeMeta.icon}</span>
+                        <span>{typeMeta.label}</span>
+                      </div>
+                      <h3 className="font-semibold text-zinc-900 truncate mt-0.5">{p.product.title}</h3>
                       <p className="text-sm text-zinc-500">{p.product.seller.name}</p>
-                      <p className="mt-2 text-xs text-zinc-400">
+                      <p className="mt-1 text-xs text-zinc-400">
                         Purchased {new Date(p.createdAt).toLocaleDateString()}
                       </p>
                       <span className="mt-2 inline-block text-sm font-medium text-amber-600 hover:text-amber-700">
-                        Open Reader →
+                        Access Content →
                       </span>
                     </div>
                   </Link>

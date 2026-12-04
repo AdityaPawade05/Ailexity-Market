@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { CreatePost } from "./CreatePost";
 import { PostCard } from "./PostCard";
 import { PopularUsers } from "./PopularUsers";
+import { TrendingArticles } from "./TrendingArticles";
 
 type Post = {
   id: string;
@@ -49,28 +50,24 @@ export function FeedPage() {
     <div className="flex gap-6">
       <div className="min-w-0 flex-1">
         {/* Feed Header */}
-        <div className="mb-6 rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-center gap-2 border-b border-zinc-100 pb-4">
-            <span className="inline-flex h-2 w-2 rounded-full bg-green-500" />
-            <h2 className="font-semibold text-zinc-900">Feed</h2>
+        <div className="mb-6 border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_var(--ink)]">
+          <div className="flex items-center gap-2 border-b border-ink/15 pb-4">
+            <span className="inline-flex h-2 w-2 rounded-full bg-success" />
+            <h2 className="font-bold text-ink">Feed</h2>
           </div>
           <div className="mt-4 flex gap-2">
             <button
               onClick={() => setFilter("all")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium ${
-                filter === "all"
-                  ? "bg-amber-100 text-amber-800"
-                  : "text-zinc-600 hover:bg-zinc-100"
+              className={`border-2 border-ink px-4 py-2 text-sm font-bold ${
+                filter === "all" ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-paper-alt"
               }`}
             >
               All
             </button>
             <button
               onClick={() => setFilter("following")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium ${
-                filter === "following"
-                  ? "bg-amber-100 text-amber-800"
-                  : "text-zinc-600 hover:bg-zinc-100"
+              className={`border-2 border-ink px-4 py-2 text-sm font-bold ${
+                filter === "following" ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-paper-alt"
               }`}
             >
               Following
@@ -85,12 +82,12 @@ export function FeedPage() {
         {loading ? (
           <div className="mt-6 space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-48 animate-pulse rounded-xl bg-zinc-200" />
+              <div key={i} className="h-48 animate-pulse border-2 border-ink/20 bg-paper-alt" />
             ))}
           </div>
         ) : posts.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-zinc-300 bg-white py-16 text-center">
-            <p className="text-zinc-600">
+          <div className="mt-6 border-2 border-dashed border-ink/30 bg-paper-alt py-16 text-center">
+            <p className="text-ink">
               {filter === "following"
                 ? "Follow users to see their posts here."
                 : "No posts yet. Be the first to share!"}
@@ -111,9 +108,10 @@ export function FeedPage() {
         )}
       </div>
 
-      {/* Right Sidebar - Popular Users */}
-      <aside className="hidden w-72 shrink-0 xl:block">
+      {/* Right Sidebar - Popular Users & Trending Articles */}
+      <aside className="sticky top-24 hidden w-72 shrink-0 space-y-5 xl:block">
         <PopularUsers />
+        <TrendingArticles />
       </aside>
     </div>
   );

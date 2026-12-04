@@ -57,13 +57,13 @@ function percentChange(current: number, previous: number): number | null {
 function ChangeBadge({ current, previous }: { current: number; previous: number }) {
   const change = percentChange(current, previous);
   if (change === null) {
-    return <span className="text-xs font-medium text-zinc-400">New</span>;
+    return <span className="text-xs font-medium text-muted">New</span>;
   }
   const isUp = change >= 0;
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-xs font-semibold ${
-        isUp ? "text-emerald-600" : "text-red-500"
+      className={`inline-flex items-center gap-0.5 font-mono tabular-nums text-xs font-semibold ${
+        isUp ? "text-success" : "text-danger"
       }`}
     >
       <svg
@@ -173,8 +173,8 @@ function AnalyticsContent() {
     <div className="p-8 font-sans w-full max-w-6xl mx-auto">
       <div className="flex flex-col gap-3 items-start justify-between mb-8 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900">{title}</h1>
-          <p className="text-sm text-zinc-500 mt-1">
+          <h1 className="text-2xl font-extrabold text-ink">{title}</h1>
+          <p className="text-sm text-muted mt-1">
             {selectedProduct
               ? `Showing ${type} analytics for ${entityTitle}.`
               : "Select a product from the list below to view analysis for a specific product."}
@@ -184,21 +184,21 @@ function AnalyticsContent() {
 
       <div className="flex gap-6 items-start">
         {/* Main Chart Area */}
-        <div className="flex-1 bg-white p-6 rounded-xl border border-zinc-200 shadow-sm relative h-96">
+        <div className="flex-1 bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)] relative h-96">
           <div className="flex items-center gap-12 mb-4">
             <div>
-              <div className="text-sm font-medium text-zinc-500">Gross revenue</div>
-              <div className="font-semibold text-zinc-900 mt-1 text-xl">
+              <div className="text-sm font-medium text-muted">Gross revenue</div>
+              <div className="font-mono tabular-nums font-semibold text-ink mt-1 text-xl">
                 ${(current?.totalRevenue ?? 0).toFixed(2)}
               </div>
             </div>
             <div>
-              <div className="text-sm font-medium text-zinc-500">vs previous period</div>
+              <div className="text-sm font-medium text-muted">vs previous period</div>
               <div className="mt-1.5">
                 {current && previous ? (
                   <ChangeBadge current={current.totalRevenue} previous={previous.totalRevenue} />
                 ) : (
-                  <span className="text-sm text-zinc-400">--</span>
+                  <span className="text-sm text-muted">--</span>
                 )}
               </div>
             </div>
@@ -206,11 +206,11 @@ function AnalyticsContent() {
 
           {!analytics ? (
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
             </div>
           ) : analytics.series.every((p) => p.sales === 0) ? (
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              <span className="rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-500">No sales in this period</span>
+              <span className="border-2 border-ink bg-paper-alt px-3 py-1.5 text-xs font-semibold text-muted">No sales in this period</span>
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={260}>
@@ -250,25 +250,25 @@ function AnalyticsContent() {
 
         {/* Right Sidebar */}
         <div className="w-80 shrink-0 space-y-6">
-          <div className="bg-white/80 p-6 rounded-xl border border-zinc-200 shadow-sm backdrop-blur-sm">
+          <div className="bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
             <div className="flex justify-between items-start mb-2">
-              <div className="text-sm font-medium text-zinc-900">Total balance</div>
-              <a href="/business/balances" className="text-sm font-medium text-amber-600 hover:text-amber-700 transition">View</a>
+              <div className="text-sm font-medium text-ink">Total balance</div>
+              <a href="/business/balances" className="text-sm font-medium text-accent hover:text-accent-hover transition">View</a>
             </div>
-            <div className="text-3xl font-bold text-zinc-900 mb-1">
+            <div className="text-3xl font-mono tabular-nums font-bold text-ink mb-1">
               ${(analytics?.walletBalance ?? 0).toFixed(2)}
             </div>
-            <div className="text-xs font-medium text-zinc-500 mb-4">
+            <div className="text-xs font-medium text-muted mb-4">
               ${(analytics?.walletBalance ?? 0).toFixed(2)} available
             </div>
           </div>
 
-          <div className="bg-white/80 p-6 rounded-xl border border-zinc-200 shadow-sm backdrop-blur-sm">
+          <div className="bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
             <div className="flex justify-between items-start mb-2">
-              <div className="text-sm font-medium text-zinc-900">Payouts</div>
-              <a href="/business/payments" className="text-sm font-medium text-amber-600 hover:text-amber-700 transition">View</a>
+              <div className="text-sm font-medium text-ink">Payouts</div>
+              <a href="/business/payments" className="text-sm font-medium text-accent hover:text-accent-hover transition">View</a>
             </div>
-            <div className="text-zinc-900 font-semibold">
+            <div className="text-ink font-mono tabular-nums font-semibold">
               ${(analytics?.payoutsTotal ?? 0).toFixed(2)}
             </div>
           </div>
@@ -277,12 +277,12 @@ function AnalyticsContent() {
 
       {/* Banner */}
       {showMarketingBanner && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-zinc-900">
-             <svg className="w-5 h-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>
-             <a href="/business/marketing" className="text-amber-600 font-semibold hover:underline">Start marketing</a> your products across social platforms.
+        <div className="mt-6 flex items-center justify-between border-2 border-accent bg-paper-alt p-4">
+          <div className="flex items-center gap-2 text-sm font-medium text-ink">
+             <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>
+             <a href="/business/marketing" className="text-accent font-semibold hover:underline">Start marketing</a> your products across social platforms.
           </div>
-          <button onClick={() => setShowMarketingBanner(false)} className="text-zinc-400 hover:text-zinc-600">
+          <button onClick={() => setShowMarketingBanner(false)} className="text-muted hover:text-ink">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
@@ -290,10 +290,10 @@ function AnalyticsContent() {
 
       {/* Stats Table Area */}
       <div className="mt-8">
-        <h2 className="text-xl font-bold text-zinc-900 mb-4">Stats</h2>
+        <h2 className="text-xl font-extrabold text-ink mb-4">Stats</h2>
         <div className="flex flex-wrap items-center gap-4 mb-6">
            <select
-             className="rounded border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 outline-none hover:bg-zinc-50 cursor-pointer appearance-none pr-8"
+             className="border-2 border-ink bg-paper px-3 py-1.5 text-sm font-medium text-ink outline-none hover:bg-paper-alt cursor-pointer appearance-none pr-8"
              style={{ backgroundImage: `url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a1a1aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E")`, backgroundPosition: 'right 8px center', backgroundRepeat: 'no-repeat' }}
              value={range}
              onChange={(e) => setRangeInUrl(e.target.value)}
@@ -303,15 +303,15 @@ function AnalyticsContent() {
              ))}
            </select>
            {current && previous && (
-             <span className="text-sm text-zinc-500">
+             <span className="text-sm text-muted">
                {formatShort(current.start)} – {formatShort(current.end)} vs. previous {rangeLabel.toLowerCase().replace("last ", "")}
              </span>
            )}
         </div>
         <div className="flex items-center gap-2 mb-6">
-           <span className="text-sm text-zinc-500">on</span>
+           <span className="text-sm text-muted">on</span>
            <select
-             className="rounded border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 outline-none hover:bg-zinc-50 cursor-pointer appearance-none pr-8 relative"
+             className="border-2 border-ink bg-paper px-3 py-1.5 text-sm font-medium text-ink outline-none hover:bg-paper-alt cursor-pointer appearance-none pr-8 relative"
              style={{ backgroundImage: `url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a1a1aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E")`, backgroundPosition: 'right 8px center', backgroundRepeat: 'no-repeat' }}
              value={selectedId}
              onChange={(e) => setProductInUrl(e.target.value)}
@@ -327,29 +327,29 @@ function AnalyticsContent() {
         </div>
 
         <div className="grid grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-xl border border-zinc-200 shadow-sm">
+          <div className="bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
             <div className="flex items-start justify-between">
               <div>
-                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1 border-b border-zinc-300 border-dashed inline-block pb-0.5">Gross revenue</div>
-                 <div className="text-2xl font-bold text-zinc-900">${(current?.totalRevenue ?? 0).toFixed(2)}</div>
+                 <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-1 border-b border-ink/15 border-dashed inline-block pb-0.5">Gross revenue</div>
+                 <div className="text-2xl font-mono tabular-nums font-bold text-ink">${(current?.totalRevenue ?? 0).toFixed(2)}</div>
               </div>
               {current && previous && <ChangeBadge current={current.totalRevenue} previous={previous.totalRevenue} />}
             </div>
           </div>
-          <div className="bg-white p-6 rounded-xl border border-zinc-200 shadow-sm">
+          <div className="bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
             <div className="flex items-start justify-between">
               <div>
-                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1 border-b border-zinc-300 border-dashed inline-block pb-0.5">Total Sales</div>
-                 <div className="text-2xl font-bold text-zinc-900">{current?.totalSales ?? 0}</div>
+                 <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-1 border-b border-ink/15 border-dashed inline-block pb-0.5">Total Sales</div>
+                 <div className="text-2xl font-mono tabular-nums font-bold text-ink">{current?.totalSales ?? 0}</div>
               </div>
               {current && previous && <ChangeBadge current={current.totalSales} previous={previous.totalSales} />}
             </div>
           </div>
-          <div className="bg-white p-6 rounded-xl border border-zinc-200 shadow-sm">
+          <div className="bg-paper p-6 border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
             <div className="flex items-start justify-between">
               <div>
-                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1 border-b border-zinc-300 border-dashed inline-block pb-0.5">Customers</div>
-                 <div className="text-2xl font-bold text-zinc-900">{current?.customers ?? 0}</div>
+                 <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-1 border-b border-ink/15 border-dashed inline-block pb-0.5">Customers</div>
+                 <div className="text-2xl font-mono tabular-nums font-bold text-ink">{current?.customers ?? 0}</div>
               </div>
               {current && previous && <ChangeBadge current={current.customers} previous={previous.customers} />}
             </div>
@@ -364,7 +364,7 @@ export default function AnalyticsPage() {
   return (
     <Suspense fallback={
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-accent border-t-transparent" />
       </div>
     }>
       <AnalyticsContent />

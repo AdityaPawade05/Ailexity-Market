@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { getProductTypeMeta } from "@/lib/product-types";
 
 type WishlistItem = {
   id: string;
@@ -115,7 +116,7 @@ export default function WishlistPage() {
                 {item.product.imageUrl ? (
                   <img src={item.product.imageUrl} alt={item.product.title} className="h-full w-full object-cover" />
                 ) : (
-                  <span>{item.product.type === "ebook" ? "📚" : "🎓"}</span>
+                  <span>{getProductTypeMeta(item.product.type).icon}</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">

@@ -98,7 +98,6 @@ function CreateContent() {
       }
 
       const community = await res.json();
-      // Move to the integration-choice step instead of jumping straight to manage.
       setCreatedCommunityId(community.id);
       setCommunityStep("integration");
     } catch (err: any) {
@@ -119,33 +118,40 @@ function CreateContent() {
   const showTabs = communityStep === "details";
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-      <Link href="/dashboard" className="text-sm text-amber-600 hover:text-amber-700">
-        ← Back
-      </Link>
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 space-y-6">
+      {/* Navigation & Header */}
+      <div>
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 text-xs font-bold text-ink hover:bg-paper-alt shadow-[2px_2px_0_0_var(--ink)] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+        >
+          ← Back to Dashboard
+        </Link>
+        <h1 className="mt-4 text-3xl font-extrabold text-ink tracking-tight">Create New</h1>
+        <p className="mt-1 text-sm text-muted">
+          Launch a paid/free broadcast channel or start a membership community.
+        </p>
+      </div>
 
-      <h1 className="mt-4 text-2xl font-bold text-zinc-900">Create New</h1>
-      <p className="mt-2 text-sm text-zinc-600">Choose what you&apos;d like to create.</p>
-
-      {/* Tabs (hidden once we're in the community integration step) */}
+      {/* Tabs */}
       {showTabs && (
-        <div className="mt-8 flex gap-4 border-b border-zinc-200">
+        <div className="flex gap-2 border-2 border-ink bg-paper-alt p-1.5 shadow-[4px_4px_0_0_var(--ink)]">
           <button
             onClick={() => setCreationType("channel")}
-            className={`px-4 py-3 font-semibold border-b-2 transition-colors ${
+            className={`flex-1 py-3 text-sm font-bold border-2 transition-all ${
               creationType === "channel"
-                ? "border-amber-500 text-amber-600"
-                : "border-transparent text-zinc-600 hover:text-zinc-900"
+                ? "bg-ink text-paper border-ink shadow-[2px_2px_0_0_var(--accent)]"
+                : "bg-paper text-ink border-transparent hover:bg-paper-alt"
             }`}
           >
-            💬 Create Channel
+            💬 Create Broadcast Channel
           </button>
           <button
             onClick={() => setCreationType("community")}
-            className={`px-4 py-3 font-semibold border-b-2 transition-colors ${
+            className={`flex-1 py-3 text-sm font-bold border-2 transition-all ${
               creationType === "community"
-                ? "border-blue-500 text-blue-600"
-                : "border-transparent text-zinc-600 hover:text-zinc-900"
+                ? "bg-ink text-paper border-ink shadow-[2px_2px_0_0_var(--accent)]"
+                : "bg-paper text-ink border-transparent hover:bg-paper-alt"
             }`}
           >
             ✨ Create Community
@@ -157,96 +163,116 @@ function CreateContent() {
       {creationType === "channel" && (
         <form
           onSubmit={handleChannelSubmit}
-          className="mt-8 space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm"
+          className="space-y-5 border-2 border-ink bg-paper p-6 sm:p-8 shadow-[6px_6px_0_0_var(--ink)]"
         >
-          {error && <div className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</div>}
+          {error && (
+            <div className="border-2 border-danger bg-danger-contrast p-3 text-sm font-bold text-danger">
+              ⚠️ {error}
+            </div>
+          )}
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Name</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Channel Name *
+            </label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="e.g., Tech Insights & Market Signals"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Description</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Description
+            </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="What will subscribers receive in this channel?"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">Category</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
-            >
-              <option value="">Select a category (optional)</option>
-              <option value="Technology">Technology</option>
-              <option value="Business">Business</option>
-              <option value="Education">Education</option>
-              <option value="Entertainment">Entertainment</option>
-              <option value="Sports">Sports</option>
-              <option value="Health">Health</option>
-              <option value="Science">Science</option>
-              <option value="Art">Art</option>
-              <option value="Music">Music</option>
-              <option value="Gaming">Gaming</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+                Category
+              </label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-bold focus:border-accent focus:outline-none"
+              >
+                <option value="">Select category (optional)</option>
+                <option value="Technology">Technology</option>
+                <option value="Business">Business</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Sports">Sports</option>
+                <option value="Health">Health</option>
+                <option value="Science">Science</option>
+                <option value="Art">Art</option>
+                <option value="Music">Music</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">Entry Price (USD)</label>
-            <p className="text-xs text-zinc-500 mb-2">Leave as 0 to make the channel free.</p>
-            <div className="relative">
-              <span className="absolute left-4 top-3 text-zinc-500">$</span>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 py-3 pl-8 pr-4 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
-              />
+            <div>
+              <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1">
+                Entry Price (USD)
+              </label>
+              <p className="text-xs text-muted mb-1.5">Leave 0 for free access.</p>
+              <div className="relative">
+                <span className="absolute left-4 top-3 font-bold text-ink">$</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className="w-full border-2 border-ink bg-paper py-3 pl-8 pr-4 text-ink font-bold focus:border-accent focus:outline-none"
+                />
+              </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Cover Image URL</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Cover Image URL
+            </label>
             <input
               type="url"
               value={coverImageUrl}
               onChange={(e) => setCoverImageUrl(e.target.value)}
-              placeholder="https://..."
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="https://images.unsplash.com/..."
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Avatar URL</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Avatar URL
+            </label>
             <input
               type="url"
               value={avatarUrl}
               onChange={(e) => setAvatarUrl(e.target.value)}
-              placeholder="https://..."
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="https://images.unsplash.com/..."
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-amber-500 py-3 font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+            className="press w-full border-2 border-ink bg-accent py-3.5 text-base font-bold text-accent-contrast hover:bg-accent-hover disabled:opacity-50"
           >
-            {submitting ? "Creating..." : "Create Channel"}
+            {submitting ? "Creating Channel..." : "🚀 Create Channel"}
           </button>
         </form>
       )}
@@ -255,39 +281,49 @@ function CreateContent() {
       {creationType === "community" && communityStep === "details" && (
         <form
           onSubmit={handleCommunitySubmit}
-          className="mt-8 space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm"
+          className="space-y-5 border-2 border-ink bg-paper p-6 sm:p-8 shadow-[6px_6px_0_0_var(--ink)]"
         >
-          {error && <div className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</div>}
+          {error && (
+            <div className="border-2 border-danger bg-danger-contrast p-3 text-sm font-bold text-danger">
+              ⚠️ {error}
+            </div>
+          )}
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Community Name</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Community Name *
+            </label>
             <input
               value={communityName}
               onChange={(e) => setCommunityName(e.target.value)}
               required
-              placeholder="e.g., Advanced Trading Strategies"
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="e.g., Advanced Trading & Mastermind"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Description</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Description *
+            </label>
             <textarea
               value={communityDescription}
               onChange={(e) => setCommunityDescription(e.target.value)}
               required
               rows={4}
-              placeholder="What's your community about?"
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              placeholder="What is your community about and what do members get?"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Category</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Category
+            </label>
             <select
               value={communityCategory}
               onChange={(e) => setCommunityCategory(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-bold focus:border-accent focus:outline-none"
             >
               <option value="Trading">Trading</option>
               <option value="Fitness">Fitness</option>
@@ -299,59 +335,67 @@ function CreateContent() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Avatar URL</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Avatar URL
+            </label>
             <input
               type="url"
               value={communityAvatarUrl}
               onChange={(e) => setCommunityAvatarUrl(e.target.value)}
               placeholder="https://..."
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700">Cover Image URL</label>
+            <label className="block text-sm font-bold text-ink uppercase tracking-wider mb-1.5">
+              Cover Image URL
+            </label>
             <input
               type="url"
               value={communityCoverImageUrl}
               onChange={(e) => setCommunityCoverImageUrl(e.target.value)}
               placeholder="https://..."
-              className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3"
+              className="w-full border-2 border-ink bg-paper px-4 py-3 text-ink font-medium focus:border-accent focus:outline-none text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-blue-500 py-3 font-semibold text-white hover:bg-blue-600 disabled:opacity-50"
+            className="press w-full border-2 border-ink bg-accent py-3.5 text-base font-bold text-accent-contrast hover:bg-accent-hover disabled:opacity-50"
           >
-            {submitting ? "Creating..." : "Next: Setup Integration"}
+            {submitting ? "Creating Community..." : "Next: Setup Integration →"}
           </button>
         </form>
       )}
 
       {/* Community Flow — Step 2: integration choice */}
       {creationType === "community" && communityStep === "integration" && (
-        <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-zinc-900">Connect Your Community</h2>
-          <p className="mt-1 text-sm text-zinc-600">Choose how members join your community.</p>
+        <div className="border-2 border-ink bg-paper p-6 sm:p-8 shadow-[6px_6px_0_0_var(--ink)] space-y-6">
+          <div>
+            <h2 className="text-2xl font-extrabold text-ink">Connect Your Community</h2>
+            <p className="mt-1 text-sm text-muted">Choose how members gain access upon joining.</p>
+          </div>
 
-          <div className="mt-6 space-y-4">
+          <div className="space-y-4">
             {/* Discord */}
             <div
               onClick={() => setIntegration("discord")}
-              className={`cursor-pointer rounded-xl border-2 p-5 transition ${
+              className={`cursor-pointer border-2 border-ink p-5 transition-all ${
                 integration === "discord"
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-zinc-200 hover:border-blue-300"
+                  ? "bg-accent/15 border-accent shadow-[4px_4px_0_0_var(--accent)]"
+                  : "bg-paper hover:bg-paper-alt shadow-[3px_3px_0_0_var(--ink)]"
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className="text-2xl">🤖</div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-indigo-500 text-xl font-bold text-white">
+                  🤖
+                </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-zinc-900">Discord Integration</h3>
-                  <p className="mt-1 text-sm text-zinc-600">
-                    Auto-assign roles to members for instant access to private channels.
+                  <h3 className="font-bold text-ink text-base">Discord Integration</h3>
+                  <p className="mt-1 text-xs text-muted leading-relaxed">
+                    Auto-assign roles to paid members for instant access to your private Discord server.
                   </p>
                 </div>
                 <input
@@ -359,7 +403,7 @@ function CreateContent() {
                   name="integration"
                   checked={integration === "discord"}
                   onChange={() => setIntegration("discord")}
-                  className="mt-1 h-5 w-5"
+                  className="mt-1 h-5 w-5 accent-accent"
                 />
               </div>
             </div>
@@ -367,18 +411,20 @@ function CreateContent() {
             {/* Telegram */}
             <div
               onClick={() => setIntegration("telegram")}
-              className={`cursor-pointer rounded-xl border-2 p-5 transition ${
+              className={`cursor-pointer border-2 border-ink p-5 transition-all ${
                 integration === "telegram"
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-zinc-200 hover:border-blue-300"
+                  ? "bg-accent/15 border-accent shadow-[4px_4px_0_0_var(--accent)]"
+                  : "bg-paper hover:bg-paper-alt shadow-[3px_3px_0_0_var(--ink)]"
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className="text-2xl">💬</div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-sky-500 text-xl font-bold text-white">
+                  💬
+                </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-zinc-900">Telegram Integration</h3>
-                  <p className="mt-1 text-sm text-zinc-600">
-                    Send single-use invite links so members join your private group instantly.
+                  <h3 className="font-bold text-ink text-base">Telegram Integration</h3>
+                  <p className="mt-1 text-xs text-muted leading-relaxed">
+                    Automatically generate single-use invite links to add members into your private Telegram group.
                   </p>
                 </div>
                 <input
@@ -386,7 +432,7 @@ function CreateContent() {
                   name="integration"
                   checked={integration === "telegram"}
                   onChange={() => setIntegration("telegram")}
-                  className="mt-1 h-5 w-5"
+                  className="mt-1 h-5 w-5 accent-accent"
                 />
               </div>
             </div>
@@ -394,18 +440,20 @@ function CreateContent() {
             {/* Skip */}
             <div
               onClick={() => setIntegration("none")}
-              className={`cursor-pointer rounded-xl border-2 p-5 transition ${
+              className={`cursor-pointer border-2 border-ink p-5 transition-all ${
                 integration === "none"
-                  ? "border-zinc-500 bg-zinc-50"
-                  : "border-zinc-200 hover:border-zinc-400"
+                  ? "bg-paper-alt border-ink shadow-[4px_4px_0_0_var(--ink)]"
+                  : "bg-paper hover:bg-paper-alt shadow-[3px_3px_0_0_var(--ink)]"
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className="text-2xl">⏭️</div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-paper-alt text-xl font-bold text-ink">
+                  ⏭️
+                </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-zinc-900">Skip for Now</h3>
-                  <p className="mt-1 text-sm text-zinc-600">
-                    Set up integration later from your community dashboard.
+                  <h3 className="font-bold text-ink text-base">Skip for Now</h3>
+                  <p className="mt-1 text-xs text-muted leading-relaxed">
+                    You can set up Discord or Telegram integration later from your community management settings.
                   </p>
                 </div>
                 <input
@@ -413,7 +461,7 @@ function CreateContent() {
                   name="integration"
                   checked={integration === "none"}
                   onChange={() => setIntegration("none")}
-                  className="mt-1 h-5 w-5"
+                  className="mt-1 h-5 w-5 accent-accent"
                 />
               </div>
             </div>
@@ -421,9 +469,9 @@ function CreateContent() {
 
           <button
             onClick={finishIntegration}
-            className="mt-6 w-full rounded-lg bg-blue-500 py-3 font-semibold text-white hover:bg-blue-600"
+            className="press w-full border-2 border-ink bg-accent py-3.5 text-base font-bold text-accent-contrast hover:bg-accent-hover"
           >
-            {integration === "none" ? "Complete" : "Setup Integration →"}
+            {integration === "none" ? "Complete Setup" : "Setup Integration →"}
           </button>
         </div>
       )}

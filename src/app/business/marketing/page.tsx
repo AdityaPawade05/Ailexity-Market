@@ -363,8 +363,8 @@ function MarketingContent() {
     <div className="p-8 font-sans w-full max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-zinc-900 mb-1">Ads</h1>
-          <p className="text-sm text-zinc-500 max-w-xl">
+          <h1 className="text-3xl font-extrabold text-ink mb-1">Ads</h1>
+          <p className="text-sm text-muted max-w-xl">
             Reach millions through Ailexity ads. Target high intent users via search, discovery, and our other social surfaces.
           </p>
         </div>
@@ -372,31 +372,31 @@ function MarketingContent() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={handleApplyForWaitlist}
-            className="rounded-lg bg-white border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
+            className="border-2 border-ink bg-paper px-4 py-2 text-sm font-semibold text-ink hover:bg-paper-alt"
           >
             {isWaitlistApplied ? "Waitlist applied" : "+ Apply for waitlist"}
           </button>
           <button
             onClick={handleLaunchCampaign}
-            className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+            className="press bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
           >
             {campaignStatus === "inactive" && "Launch campaign"}
             {campaignStatus === "active" && "Pause campaign"}
             {campaignStatus === "paused" && "Resume campaign"}
           </button>
-          <span className="text-xs rounded-full border border-amber-100 bg-amber-50 px-3 py-1 text-amber-700">
+          <span className="border-2 border-accent bg-paper px-3 py-1 text-xs font-bold uppercase tracking-wide text-accent">
             Status: {campaignStatus === "inactive" ? "Not started" : campaignStatus === "active" ? "Live" : "Paused"}
           </span>
         </div>
       </div>
 
-      <div className="mb-6 border-b border-zinc-200">
+      <div className="mb-6 border-b-2 border-ink">
         <nav className="flex gap-2 flex-wrap">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`rounded-t-lg px-4 py-2 text-sm font-medium ${activeTab === tab ? "border border-zinc-200 border-b-white bg-white text-zinc-900" : "text-zinc-500 hover:text-zinc-700"}`}
+              className={`px-4 py-2 text-sm font-bold ${activeTab === tab ? "border-b-2 border-accent text-ink" : "border-b-2 border-transparent text-muted hover:text-ink"}`}
             >
               {tab}
             </button>
@@ -405,38 +405,38 @@ function MarketingContent() {
       </div>
 
       {message && (
-        <div className="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2 text-sm text-emerald-800">
+        <div className="mb-4 border-2 border-success bg-paper-alt px-4 py-2 text-sm font-bold text-success">
           {message}
         </div>
       )}
 
-      <section className="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+      <section className="bg-paper border-2 border-ink p-6 shadow-[4px_4px_0_0_var(--ink)]">
         {activeTab === "Overview" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Overview</h2>
-            <p className="text-sm text-zinc-600 mb-4">
+            <h2 className="text-lg font-bold text-ink mb-3">Overview</h2>
+            <p className="text-sm text-muted mb-4">
               Real totals from your discount codes, affiliate links, and email campaigns.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-              <div className="rounded-xl border border-zinc-200 p-4">
-                <div className="text-xs text-zinc-500 uppercase mb-1">Gross revenue</div>
-                <div className="text-2xl font-bold text-zinc-900">${(overview?.grossRevenue ?? 0).toFixed(2)}</div>
-                <div className="text-xs text-zinc-400 mt-1">Attributed to discount codes &amp; affiliate links</div>
+              <div className="border-2 border-ink p-4">
+                <div className="text-xs text-muted uppercase mb-1">Gross revenue</div>
+                <div className="text-2xl font-bold text-ink font-mono tabular-nums">${(overview?.grossRevenue ?? 0).toFixed(2)}</div>
+                <div className="text-xs text-muted mt-1">Attributed to discount codes &amp; affiliate links</div>
               </div>
-              <div className="rounded-xl border border-zinc-200 p-4">
-                <div className="text-xs text-zinc-500 uppercase mb-1">Clicks</div>
-                <div className="text-2xl font-bold text-zinc-900">{overview?.clicks ?? 0}</div>
-                <div className="text-xs text-zinc-400 mt-1">Across {overview?.affiliateLinksCount ?? 0} affiliate links</div>
+              <div className="border-2 border-ink p-4">
+                <div className="text-xs text-muted uppercase mb-1">Clicks</div>
+                <div className="text-2xl font-bold text-ink font-mono tabular-nums">{overview?.clicks ?? 0}</div>
+                <div className="text-xs text-muted mt-1">Across {overview?.affiliateLinksCount ?? 0} affiliate links</div>
               </div>
-              <div className="rounded-xl border border-zinc-200 p-4">
-                <div className="text-xs text-zinc-500 uppercase mb-1">Conversions</div>
-                <div className="text-2xl font-bold text-zinc-900">{overview?.conversions ?? 0}</div>
-                <div className="text-xs text-zinc-400 mt-1">{overview?.discountRedemptions ?? 0} discount redemptions</div>
+              <div className="border-2 border-ink p-4">
+                <div className="text-xs text-muted uppercase mb-1">Conversions</div>
+                <div className="text-2xl font-bold text-ink font-mono tabular-nums">{overview?.conversions ?? 0}</div>
+                <div className="text-xs text-muted mt-1">{overview?.discountRedemptions ?? 0} discount redemptions</div>
               </div>
             </div>
             <button
               onClick={handleLaunchCampaign}
-              className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+              className="press bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
             >
               {campaignStatus === "active" ? "Pause campaign in overview" : "Launch campaign in overview"}
             </button>
@@ -445,8 +445,8 @@ function MarketingContent() {
 
         {activeTab === "Creatives" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Creatives</h2>
-            <p className="text-sm text-zinc-600">Upload assets and craft compelling ad copy for your products.</p>
+            <h2 className="text-lg font-bold text-ink mb-3">Creatives</h2>
+            <p className="text-sm text-muted">Upload assets and craft compelling ad copy for your products.</p>
 
             <form onSubmit={handleAddCreative} className="mt-4 flex flex-col sm:flex-row gap-2">
               <input
@@ -454,17 +454,17 @@ function MarketingContent() {
                 placeholder="Creative name (e.g. Hero Banner)"
                 value={creativeForm.name}
                 onChange={(e) => setCreativeForm((f) => ({ ...f, name: e.target.value }))}
-                className="flex-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="flex-1 border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <input
                 placeholder="Asset URL (optional)"
                 value={creativeForm.assetUrl}
                 onChange={(e) => setCreativeForm((f) => ({ ...f, assetUrl: e.target.value }))}
-                className="flex-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="flex-1 border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 whitespace-nowrap"
+                className="border-2 border-ink bg-paper px-4 py-2 text-sm font-semibold text-ink hover:bg-paper-alt whitespace-nowrap"
               >
                 + Add creative
               </button>
@@ -472,18 +472,18 @@ function MarketingContent() {
 
             <div className="mt-4 space-y-2">
               {creatives.length === 0 ? (
-                <p className="text-sm text-zinc-500">No creatives yet.</p>
+                <p className="text-sm text-muted">No creatives yet.</p>
               ) : (
                 creatives.map((c) => (
-                  <div key={c.id} className="flex items-center justify-between rounded-lg border border-zinc-200 p-3">
+                  <div key={c.id} className="flex items-center justify-between border-2 border-ink p-3">
                     <div>
-                      <div className="font-medium text-zinc-900">{c.name}</div>
+                      <div className="font-medium text-ink">{c.name}</div>
                       {c.assetUrl && (
                         <a
                           href={c.assetUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs text-amber-700 hover:underline"
+                          className="text-xs text-accent hover:text-accent-hover hover:underline"
                         >
                           {c.assetUrl}
                         </a>
@@ -491,7 +491,7 @@ function MarketingContent() {
                     </div>
                     <button
                       onClick={() => deleteCreative(c.id, c.name)}
-                      className="text-xs text-red-500 hover:text-red-700"
+                      className="text-xs text-danger hover:underline"
                     >
                       Remove
                     </button>
@@ -504,32 +504,32 @@ function MarketingContent() {
 
         {activeTab === "Audiences" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Audiences</h2>
-            <p className="text-sm text-zinc-600">Choose targeting rules for your campaign segments.</p>
+            <h2 className="text-lg font-bold text-ink mb-3">Audiences</h2>
+            <p className="text-sm text-muted">Choose targeting rules for your campaign segments.</p>
             <div className="mt-3 space-y-2">
               {['All buyers', 'Repeat buyers', 'New visitors', 'High intent'].map((option) => (
                 <button
                   key={option}
                   onClick={() => setAudiencePreset(option)}
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm ${audience === option ? 'bg-amber-100 text-amber-900 font-semibold' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'}`}
+                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm ${audience === option ? 'bg-ink text-paper font-semibold' : 'bg-paper text-ink border-2 border-ink hover:bg-paper-alt'}`}
                 >
                   <span>{option}</span>
-                  <span className="text-xs text-zinc-500">
+                  <span className={`text-xs font-mono tabular-nums ${audience === option ? 'text-paper/70' : 'text-muted'}`}>
                     {audienceCounts ? `${audienceCounts[option] ?? 0} buyer${audienceCounts[option] === 1 ? "" : "s"}` : ""}
                   </span>
                 </button>
               ))}
             </div>
             <div className="mt-4">
-              <span className="text-xs text-zinc-500">Selected audience:</span> <span className="font-semibold text-zinc-700">{audience}</span>
+              <span className="text-xs text-muted">Selected audience:</span> <span className="font-semibold text-ink">{audience}</span>
             </div>
           </div>
         )}
 
         {activeTab === "Connections" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Connections</h2>
-            <p className="text-sm text-zinc-600">Connect with partners and monitor campaign performance feeds.</p>
+            <h2 className="text-lg font-bold text-ink mb-3">Connections</h2>
+            <p className="text-sm text-muted">Connect with partners and monitor campaign performance feeds.</p>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {Object.keys(connections).map((key) => {
                 const k = key as keyof typeof connections;
@@ -537,7 +537,7 @@ function MarketingContent() {
                   <button
                     key={k}
                     onClick={() => toggleConnection(k)}
-                    className={`rounded-lg px-3 py-2 text-sm ${connections[k] ? 'bg-emerald-100 text-emerald-800' : 'bg-zinc-50 text-zinc-700 border border-zinc-200 hover:bg-zinc-100'}`}
+                    className={`px-3 py-2 text-sm font-semibold ${connections[k] ? 'border-2 border-success bg-paper-alt text-success' : 'border-2 border-ink bg-paper text-ink hover:bg-paper-alt'}`}
                   >
                     {k.charAt(0).toUpperCase() + k.slice(1)}: {connections[k] ? 'Connected' : 'Not connected'}
                   </button>
@@ -549,8 +549,8 @@ function MarketingContent() {
 
         {activeTab === "Discount codes" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Discount codes</h2>
-            <p className="text-sm text-zinc-600 mb-4">
+            <h2 className="text-lg font-bold text-ink mb-3">Discount codes</h2>
+            <p className="text-sm text-muted mb-4">
               Create coupon codes buyers can apply at checkout for a real price reduction.
             </p>
 
@@ -560,12 +560,12 @@ function MarketingContent() {
                 placeholder="CODE"
                 value={codeForm.code}
                 onChange={(e) => setCodeForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm uppercase"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm uppercase focus:border-accent focus:outline-none"
               />
               <select
                 value={codeForm.productId}
                 onChange={(e) => setCodeForm((f) => ({ ...f, productId: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               >
                 <option value="">All products</option>
                 {products.map((p) => (
@@ -575,7 +575,7 @@ function MarketingContent() {
               <select
                 value={codeForm.type}
                 onChange={(e) => setCodeForm((f) => ({ ...f, type: e.target.value as "PERCENT" | "FIXED" }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               >
                 <option value="PERCENT">Percent off</option>
                 <option value="FIXED">Fixed amount off</option>
@@ -587,7 +587,7 @@ function MarketingContent() {
                 placeholder={codeForm.type === "PERCENT" ? "% off (1-100)" : "$ off"}
                 value={codeForm.value}
                 onChange={(e) => setCodeForm((f) => ({ ...f, value: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <input
                 type="number"
@@ -595,30 +595,30 @@ function MarketingContent() {
                 placeholder="Max redemptions (optional)"
                 value={codeForm.maxRedemptions}
                 onChange={(e) => setCodeForm((f) => ({ ...f, maxRedemptions: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <input
                 type="date"
                 value={codeForm.expiresAt}
                 onChange={(e) => setCodeForm((f) => ({ ...f, expiresAt: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
-                className="col-span-2 sm:col-span-1 rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                className="press col-span-2 sm:col-span-1 bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
               >
                 Create code
               </button>
             </form>
 
             {discountCodes.length === 0 ? (
-              <p className="text-sm text-zinc-500">No discount codes yet.</p>
+              <p className="text-sm text-muted">No discount codes yet.</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="border-2 border-ink overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs uppercase text-zinc-500 border-b border-zinc-100">
-                      <th className="py-2 pr-3">Code</th>
+                    <tr className="text-left text-xs uppercase tracking-wide bg-ink text-paper">
+                      <th className="py-2 pl-3 pr-3">Code</th>
                       <th className="py-2 pr-3">Product</th>
                       <th className="py-2 pr-3">Discount</th>
                       <th className="py-2 pr-3">Used</th>
@@ -628,25 +628,25 @@ function MarketingContent() {
                   </thead>
                   <tbody>
                     {discountCodes.map((c) => (
-                      <tr key={c.id} className="border-b border-zinc-50">
-                        <td className="py-2 pr-3 font-mono">{c.code}</td>
+                      <tr key={c.id} className="border-b border-ink/15">
+                        <td className="py-2 pl-3 pr-3 font-mono">{c.code}</td>
                         <td className="py-2 pr-3">{c.product?.title || "All products"}</td>
-                        <td className="py-2 pr-3">
+                        <td className="py-2 pr-3 font-mono tabular-nums">
                           {c.type === "PERCENT" ? `${c.value}%` : `$${c.value.toFixed(2)}`}
                         </td>
-                        <td className="py-2 pr-3">
+                        <td className="py-2 pr-3 font-mono tabular-nums">
                           {c.timesRedeemed}{c.maxRedemptions !== null ? ` / ${c.maxRedemptions}` : ""}
                         </td>
                         <td className="py-2 pr-3">
-                          <span className={c.active ? "text-emerald-600" : "text-zinc-400"}>
+                          <span className={c.active ? "border-2 border-success px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-success" : "border-2 border-ink/30 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted"}>
                             {c.active ? "Active" : "Inactive"}
                           </span>
                         </td>
                         <td className="py-2 pr-3 text-right space-x-3">
-                          <button onClick={() => toggleCode(c.id, c.active)} className="text-xs text-zinc-600 hover:text-zinc-900">
+                          <button onClick={() => toggleCode(c.id, c.active)} className="text-xs text-muted hover:text-ink">
                             {c.active ? "Deactivate" : "Activate"}
                           </button>
-                          <button onClick={() => deleteCode(c.id)} className="text-xs text-red-500 hover:text-red-700">
+                          <button onClick={() => deleteCode(c.id)} className="text-xs text-danger hover:underline">
                             Delete
                           </button>
                         </td>
@@ -661,8 +661,8 @@ function MarketingContent() {
 
         {activeTab === "Affiliate links" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Affiliate links</h2>
-            <p className="text-sm text-zinc-600 mb-4">
+            <h2 className="text-lg font-bold text-ink mb-3">Affiliate links</h2>
+            <p className="text-sm text-muted mb-4">
               Generate a trackable link for a product. Optionally assign it to an Ailexity account to pay a commission on every sale it drives.
             </p>
 
@@ -670,7 +670,7 @@ function MarketingContent() {
               <select
                 value={linkForm.productId}
                 onChange={(e) => setLinkForm((f) => ({ ...f, productId: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               >
                 <option value="">Choose product...</option>
                 {products.map((p) => (
@@ -682,7 +682,7 @@ function MarketingContent() {
                 placeholder="Affiliate email (optional)"
                 value={linkForm.affiliateEmail}
                 onChange={(e) => setLinkForm((f) => ({ ...f, affiliateEmail: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <input
                 type="number"
@@ -691,24 +691,24 @@ function MarketingContent() {
                 placeholder="Commission %"
                 value={linkForm.commissionRate}
                 onChange={(e) => setLinkForm((f) => ({ ...f, commissionRate: e.target.value }))}
-                className="rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                className="press bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
               >
                 Create link
               </button>
             </form>
 
             {affiliateLinks.length === 0 ? (
-              <p className="text-sm text-zinc-500">No affiliate links yet.</p>
+              <p className="text-sm text-muted">No affiliate links yet.</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="border-2 border-ink overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs uppercase text-zinc-500 border-b border-zinc-100">
-                      <th className="py-2 pr-3">Link</th>
+                    <tr className="text-left text-xs uppercase tracking-wide bg-ink text-paper">
+                      <th className="py-2 pl-3 pr-3">Link</th>
                       <th className="py-2 pr-3">Product</th>
                       <th className="py-2 pr-3">Affiliate</th>
                       <th className="py-2 pr-3">Rate</th>
@@ -722,14 +722,14 @@ function MarketingContent() {
                     {affiliateLinks.map((l) => {
                       const shareUrl = `${origin}/products/${l.product.id}?aff=${l.code}`;
                       return (
-                        <tr key={l.id} className="border-b border-zinc-50">
-                          <td className="py-2 pr-3">
+                        <tr key={l.id} className="border-b border-ink/15">
+                          <td className="py-2 pl-3 pr-3">
                             <button
                               onClick={() => {
                                 navigator.clipboard.writeText(shareUrl);
                                 showMessage("Link copied!");
                               }}
-                              className="font-mono text-xs text-amber-700 hover:underline"
+                              className="font-mono text-xs text-accent hover:text-accent-hover hover:underline"
                               title={shareUrl}
                             >
                               {l.code}
@@ -739,15 +739,15 @@ function MarketingContent() {
                           <td className="py-2 pr-3">
                             {l.affiliateUser ? l.affiliateUser.name : "Tracking only"}
                           </td>
-                          <td className="py-2 pr-3">{Math.round(l.commissionRate * 100)}%</td>
-                          <td className="py-2 pr-3">{l.clicks}</td>
-                          <td className="py-2 pr-3">{l.conversions}</td>
-                          <td className="py-2 pr-3">${l.totalEarned.toFixed(2)}</td>
+                          <td className="py-2 pr-3 font-mono tabular-nums">{Math.round(l.commissionRate * 100)}%</td>
+                          <td className="py-2 pr-3 font-mono tabular-nums">{l.clicks}</td>
+                          <td className="py-2 pr-3 font-mono tabular-nums">{l.conversions}</td>
+                          <td className="py-2 pr-3 font-mono tabular-nums">${l.totalEarned.toFixed(2)}</td>
                           <td className="py-2 pr-3 text-right space-x-3">
-                            <button onClick={() => toggleLink(l.id, l.active)} className="text-xs text-zinc-600 hover:text-zinc-900">
+                            <button onClick={() => toggleLink(l.id, l.active)} className="text-xs text-muted hover:text-ink">
                               {l.active ? "Deactivate" : "Activate"}
                             </button>
-                            <button onClick={() => deleteLink(l.id)} className="text-xs text-red-500 hover:text-red-700">
+                            <button onClick={() => deleteLink(l.id)} className="text-xs text-danger hover:underline">
                               Delete
                             </button>
                           </td>
@@ -763,8 +763,8 @@ function MarketingContent() {
 
         {activeTab === "Announcements" && (
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 mb-3">Announcements</h2>
-            <p className="text-sm text-zinc-600 mb-4">
+            <h2 className="text-lg font-bold text-ink mb-3">Announcements</h2>
+            <p className="text-sm text-muted mb-4">
               Send an email to everyone who follows you on Ailexity Market
               {followerCount !== null && ` (${followerCount} follower${followerCount === 1 ? "" : "s"})`}.
             </p>
@@ -775,7 +775,7 @@ function MarketingContent() {
                 placeholder="Subject"
                 value={campaignForm.subject}
                 onChange={(e) => setCampaignForm((f) => ({ ...f, subject: e.target.value }))}
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="w-full border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <textarea
                 required
@@ -783,12 +783,12 @@ function MarketingContent() {
                 value={campaignForm.message}
                 onChange={(e) => setCampaignForm((f) => ({ ...f, message: e.target.value }))}
                 rows={5}
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                className="w-full border-2 border-ink bg-paper text-ink px-3 py-2 text-sm focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={sending || followerCount === 0}
-                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-50"
+                className="press bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover disabled:opacity-50"
               >
                 {sending ? "Sending..." : "Send to followers"}
               </button>
@@ -796,13 +796,13 @@ function MarketingContent() {
 
             {campaigns.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold text-zinc-900 mb-2">Send history</h3>
+                <h3 className="text-sm font-bold text-ink mb-2">Send history</h3>
                 <div className="space-y-2">
                   {campaigns.map((c) => (
-                    <div key={c.id} className="rounded-lg border border-zinc-200 p-3 text-sm">
+                    <div key={c.id} className="border-2 border-ink p-3 text-sm">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-zinc-900">{c.subject}</span>
-                        <span className="text-xs text-zinc-500">
+                        <span className="font-semibold text-ink">{c.subject}</span>
+                        <span className="text-xs text-muted">
                           {new Date(c.createdAt).toLocaleDateString()} · {c.recipientCount} recipients
                         </span>
                       </div>
